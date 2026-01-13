@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - UX Maturity Platform</title>
+  <script>
+    // Authentication check
+    if (sessionStorage.getItem('ux_mockup_auth') !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="#" class="logo">
+        <div class="logo-icon">U</div>
+        <span>UX Maturity Platform</span>
+      </a>
+      <div class="user-menu">
+        <button class="notification-btn">
+          <span>🔔</span>
+        </button>
+        <button class="user-btn">
+          <div class="user-avatar">JS</div>
+          <span>Jana Svobodová</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs">
+    <div class="nav-tabs-content">
+      <a href="#" class="nav-tab active">📊 Dashboard</a>
+      <a href="#" class="nav-tab">📄 My Reports</a>
+      <a href="#" class="nav-tab">📈 Benchmarking</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Welcome Header -->
+    <div class="page-header">
+      <h1 class="page-title">Welcome back, Jana</h1>
+      <p class="page-subtitle">Here's your UX maturity overview for <strong>TechCorp s.r.o.</strong></p>
+    </div>
+
+    <!-- Latest Assessment Alert -->
+    <div class="alert alert-info">
+      <span>📊</span>
+      <div>
+        <strong>Your latest UX Maturity Assessment is ready!</strong><br>
+        <span style="font-size: 13px;">View your detailed report and recommendations below.</span>
+      </div>
+    </div>
+
+    <!-- Current Score Display -->
+    <div class="card mb-6">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Your Current UX Maturity Score</h2>
+          <p class="card-subtitle">Assessment completed on January 12, 2026</p>
+        </div>
+        <button class="btn btn-primary">📥 Download PDF Report</button>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 48px; padding: 20px 0;">
+        <!-- Overall Score -->
+        <div class="score-display" style="flex: 1;">
+          <div class="score-value">3.8</div>
+          <div class="score-label">Overall Maturity</div>
+          <div class="score-sublabel">Level 4: Managed</div>
+        </div>
+
+        <!-- Factor Scores -->
+        <div style="flex: 2; display: flex; flex-direction: column; gap: 20px;">
+          <div>
+            <div class="flex-between mb-4">
+              <span style="font-weight: 600;">Strategy</span>
+              <span style="font-size: 18px; font-weight: 700; color: var(--primary);">4.2</span>
+            </div>
+            <div class="progress" style="height: 12px;">
+              <div class="progress-bar" style="width: 70%; background: var(--primary);"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex-between mb-4">
+              <span style="font-weight: 600;">Culture</span>
+              <span style="font-size: 18px; font-weight: 700; color: var(--success);">3.9</span>
+            </div>
+            <div class="progress" style="height: 12px;">
+              <div class="progress-bar" style="width: 65%; background: var(--success);"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex-between mb-4">
+              <span style="font-weight: 600;">Process</span>
+              <span style="font-size: 18px; font-weight: 700; color: var(--warning);">3.1</span>
+            </div>
+            <div class="progress" style="height: 12px;">
+              <div class="progress-bar" style="width: 52%; background: var(--warning);"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex-between mb-4">
+              <span style="font-weight: 600;">Outcomes</span>
+              <span style="font-size: 18px; font-weight: 700; color: var(--primary);">4.0</span>
+            </div>
+            <div class="progress" style="height: 12px;">
+              <div class="progress-bar" style="width: 67%; background: var(--primary);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-2">
+      <!-- Executive Summary -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Executive Summary</h2>
+        </div>
+        <div style="font-size: 14px; line-height: 1.7; color: var(--text);">
+          <p style="margin-bottom: 16px;">
+            TechCorp demonstrates a <strong>solid foundation in UX maturity</strong>, scoring 3.8 overall, placing the organization at Level 4 (Managed). This indicates that UX is well-integrated into your development processes with consistent practices across teams.
+          </p>
+          <p style="margin-bottom: 16px;">
+            Your organization excels in <strong>Strategy (4.2)</strong> and <strong>Outcomes (4.0)</strong>, showing strong alignment between business goals and user experience objectives. However, there's notable opportunity for improvement in <strong>Process (3.1)</strong>, where standardization and documentation could be enhanced.
+          </p>
+          <p style="margin-bottom: 0;">
+            The assessment reveals that while your design teams have the right mindset and tools, process consistency and cross-department collaboration could be strengthened to reach Level 5 maturity.
+          </p>
+        </div>
+      </div>
+
+      <!-- Key Recommendations -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Key Recommendations</h2>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="padding: 16px; background: rgba(37, 99, 235, 0.05); border-radius: 8px; border-left: 4px solid var(--primary);">
+            <div style="font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+              <span>🎯</span>
+              <span>Standardize UX Processes</span>
+            </div>
+            <p style="font-size: 13px; color: var(--text-light); margin: 0;">
+              Develop documented workflows and templates to ensure consistent UX practices across all departments and projects.
+            </p>
+          </div>
+
+          <div style="padding: 16px; background: rgba(16, 185, 129, 0.05); border-radius: 8px; border-left: 4px solid var(--success);">
+            <div style="font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+              <span>🤝</span>
+              <span>Enhance Cross-Team Collaboration</span>
+            </div>
+            <p style="font-size: 13px; color: var(--text-light); margin: 0;">
+              Establish regular design reviews involving product, engineering, and business stakeholders to break down silos.
+            </p>
+          </div>
+
+          <div style="padding: 16px; background: rgba(245, 158, 11, 0.05); border-radius: 8px; border-left: 4px solid var(--warning);">
+            <div style="font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+              <span>📚</span>
+              <span>Build Design System</span>
+            </div>
+            <p style="font-size: 13px; color: var(--text-light); margin: 0;">
+              Create a centralized design system to maintain consistency and accelerate development across products.
+            </p>
+          </div>
+
+          <div style="padding: 16px; background: rgba(139, 92, 246, 0.05); border-radius: 8px; border-left: 4px solid #8B5CF6;">
+            <div style="font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+              <span>📊</span>
+              <span>Implement UX Metrics Dashboard</span>
+            </div>
+            <p style="font-size: 13px; color: var(--text-light); margin: 0;">
+              Track and communicate UX impact through quantifiable metrics that demonstrate value to stakeholders.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Department Scores -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <h2 class="card-title">Department Scores</h2>
+        <p class="card-subtitle">UX maturity across your organization</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div style="padding: 20px; border: 1px solid var(--border); border-radius: 8px;">
+          <div style="font-size: 13px; color: var(--text-light); margin-bottom: 8px;">Product Design</div>
+          <div style="font-size: 32px; font-weight: 700; color: var(--success); margin-bottom: 8px;">4.5</div>
+          <div style="font-size: 12px; color: var(--text-light);">Highest performing</div>
+        </div>
+
+        <div style="padding: 20px; border: 1px solid var(--border); border-radius: 8px;">
+          <div style="font-size: 13px; color: var(--text-light); margin-bottom: 8px;">Engineering</div>
+          <div style="font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">3.7</div>
+          <div style="font-size: 12px; color: var(--text-light);">Above average</div>
+        </div>
+
+        <div style="padding: 20px; border: 1px solid var(--border); border-radius: 8px;">
+          <div style="font-size: 13px; color: var(--text-light); margin-bottom: 8px;">Marketing</div>
+          <div style="font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">3.4</div>
+          <div style="font-size: 12px; color: var(--text-light);">Growing capability</div>
+        </div>
+
+        <div style="padding: 20px; border: 1px solid var(--border); border-radius: 8px;">
+          <div style="font-size: 13px; color: var(--text-light); margin-bottom: 8px;">Sales</div>
+          <div style="font-size: 32px; font-weight: 700; color: var(--warning); margin-bottom: 8px;">2.8</div>
+          <div style="font-size: 12px; color: var(--text-light);">Needs improvement</div>
+        </div>
+
+        <div style="padding: 20px; border: 1px solid var(--border); border-radius: 8px;">
+          <div style="font-size: 13px; color: var(--text-light); margin-bottom: 8px;">Customer Support</div>
+          <div style="font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">3.6</div>
+          <div style="font-size: 12px; color: var(--text-light);">Strong user focus</div>
+        </div>
+
+        <div style="padding: 20px; border: 1px solid var(--border); border-radius: 8px;">
+          <div style="font-size: 13px; color: var(--text-light); margin-bottom: 8px;">Management</div>
+          <div style="font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">4.1</div>
+          <div style="font-size: 12px; color: var(--text-light);">Good leadership</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="flex-between mt-4">
+      <button class="btn btn-secondary">📄 View Full Report</button>
+      <button class="btn btn-primary">📈 Compare with Industry Benchmarks</button>
+    </div>
+  </main>
+</body>
+</html>

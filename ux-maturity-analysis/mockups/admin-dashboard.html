@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - UX Maturity Platform</title>
+  <script>
+    // Authentication check
+    if (sessionStorage.getItem('ux_mockup_auth') !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="#" class="logo">
+        <div class="logo-icon">U</div>
+        <span>UX Maturity Platform</span>
+      </a>
+      <div class="user-menu">
+        <button class="notification-btn">
+          <span>🔔</span>
+          <span class="notification-badge"></span>
+        </button>
+        <button class="user-btn">
+          <div class="user-avatar">EM</div>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs">
+    <div class="nav-tabs-content">
+      <a href="#" class="nav-tab active">📊 Dashboard</a>
+      <a href="#" class="nav-tab">🏢 Companies</a>
+      <a href="#" class="nav-tab">📋 Assessments</a>
+      <a href="#" class="nav-tab">🤖 AI Review</a>
+      <a href="#" class="nav-tab">💼 Sales Opportunities</a>
+      <a href="#" class="nav-tab">👥 Users</a>
+      <a href="#" class="nav-tab">⚙️ Settings</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="page-header">
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">Overview of your UX maturity assessment platform</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-4 mb-6">
+      <div class="stat-card">
+        <div class="stat-icon blue">🏢</div>
+        <div class="stat-label">Total Companies</div>
+        <div class="stat-value">42</div>
+        <div class="stat-change positive">↑ 8 this month</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green">📋</div>
+        <div class="stat-label">Assessments</div>
+        <div class="stat-value">156</div>
+        <div class="stat-change positive">↑ 12 this month</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon orange">⏳</div>
+        <div class="stat-label">Pending Review</div>
+        <div class="stat-value">3</div>
+        <div class="stat-change">Requires attention</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon purple">👥</div>
+        <div class="stat-label">Active Users</div>
+        <div class="stat-value">87</div>
+        <div class="stat-change positive">↑ 5 this week</div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-2">
+      <!-- Recent Activity -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Recent Activity</h2>
+            <p class="card-subtitle">Latest actions in the platform</p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="activity-item">
+            <div class="activity-time">2 hours ago</div>
+            <div class="activity-content">
+              <strong>New assessment uploaded</strong> for <strong>TechCorp s.r.o.</strong>
+            </div>
+            <span class="badge badge-blue">Pending Review</span>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-time">5 hours ago</div>
+            <div class="activity-content">
+              <strong>Report published</strong> for <strong>DesignHub a.s.</strong>
+            </div>
+            <span class="badge badge-success">Published</span>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-time">Yesterday</div>
+            <div class="activity-content">
+              <strong>3 new users added</strong> to <strong>StartupX s.r.o.</strong>
+            </div>
+            <span class="badge badge-blue">Users</span>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-time">2 days ago</div>
+            <div class="activity-content">
+              <strong>Assessment completed</strong> for <strong>RetailPro a.s.</strong>
+            </div>
+            <span class="badge badge-success">Completed</span>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-time">3 days ago</div>
+            <div class="activity-content">
+              <strong>New company created:</strong> <strong>FinanceFirst s.r.o.</strong>
+            </div>
+            <span class="badge badge-blue">New</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions & AI Status -->
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <!-- Quick Actions -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Quick Actions</h2>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <button class="btn btn-primary btn-lg" style="width: 100%;">
+              ➕ Create New Assessment
+            </button>
+            <button class="btn btn-secondary" style="width: 100%;">
+              🏢 Add New Company
+            </button>
+            <button class="btn btn-secondary" style="width: 100%;">
+              👤 Invite User
+            </button>
+            <button class="btn btn-secondary" style="width: 100%;">
+              📊 View Benchmarking Data
+            </button>
+          </div>
+        </div>
+
+        <!-- AI Quality Status -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">AI Quality Metrics</h2>
+            <p class="card-subtitle">Last 30 days</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div>
+              <div class="flex-between mb-4">
+                <span style="font-size: 13px; color: var(--text-light);">Approval Rate</span>
+                <span style="font-size: 14px; font-weight: 600;">94%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" style="width: 94%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex-between mb-4">
+                <span style="font-size: 13px; color: var(--text-light);">Reports Generated</span>
+                <span style="font-size: 14px; font-weight: 600;">28</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" style="width: 70%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex-between mb-4">
+                <span style="font-size: 13px; color: var(--text-light);">Avg. Edit Rate</span>
+                <span style="font-size: 14px; font-weight: 600;">12%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" style="width: 12%; background: var(--success);"></div>
+              </div>
+            </div>
+
+            <div class="alert alert-success" style="margin-bottom: 0;">
+              <span>✅</span>
+              <span style="font-size: 13px;">AI quality is performing well. Learning system improving steadily.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pending Reviews -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <h2 class="card-title">Pending AI Reviews</h2>
+        <p class="card-subtitle">Reports waiting for your approval</p>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Assessment Date</th>
+            <th>Overall Score</th>
+            <th>Generated</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>TechCorp s.r.o.</strong></td>
+            <td>Jan 12, 2026</td>
+            <td><span style="font-size: 18px; font-weight: 700; color: var(--primary);">3.8</span></td>
+            <td>2 hours ago</td>
+            <td><span class="badge badge-warning">Pending Review</span></td>
+            <td><button class="btn btn-primary btn-sm">Review Report</button></td>
+          </tr>
+          <tr>
+            <td><strong>InnovateLab a.s.</strong></td>
+            <td>Jan 11, 2026</td>
+            <td><span style="font-size: 18px; font-weight: 700; color: var(--warning);">2.4</span></td>
+            <td>1 day ago</td>
+            <td><span class="badge badge-warning">Pending Review</span></td>
+            <td><button class="btn btn-primary btn-sm">Review Report</button></td>
+          </tr>
+          <tr>
+            <td><strong>MarketingPro s.r.o.</strong></td>
+            <td>Jan 10, 2026</td>
+            <td><span style="font-size: 18px; font-weight: 700; color: var(--success);">4.5</span></td>
+            <td>2 days ago</td>
+            <td><span class="badge badge-warning">Pending Review</span></td>
+            <td><button class="btn btn-primary btn-sm">Review Report</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

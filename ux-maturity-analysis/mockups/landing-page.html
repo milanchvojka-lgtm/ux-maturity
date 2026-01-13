@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UX Maturity Assessment | 2F - Measure Your UX Maturity in Minutes</title>
+  <script>
+    // Authentication check
+    if (sessionStorage.getItem('ux_mockup_auth') !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Landing Page Specific Styles */
+    .hero {
+      background: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%);
+      color: white;
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .hero-title {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-subtitle {
+      font-size: 20px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      opacity: 0.95;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 36px;
+      font-size: 18px;
+      font-weight: 600;
+      background: white;
+      color: var(--primary);
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      transition: all 0.3s;
+    }
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    }
+    .trust-bar {
+      background: white;
+      padding: 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      opacity: 0.6;
+    }
+    .feature-card {
+      text-align: center;
+      padding: 32px;
+    }
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin: 0 auto 24px;
+    }
+    .feature-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .feature-description {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-light);
+    }
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .section-subtitle {
+      font-size: 18px;
+      text-align: center;
+      color: var(--text-light);
+      margin-bottom: 48px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .step-card {
+      display: flex;
+      gap: 24px;
+      align-items: start;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: all 0.3s;
+    }
+    .step-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+    .step-number {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+    .benefit-item {
+      display: flex;
+      align-items: start;
+      gap: 16px;
+      padding: 24px;
+      background: rgba(37, 99, 235, 0.03);
+      border-radius: 12px;
+      border-left: 4px solid var(--primary);
+    }
+    .benefit-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(37, 99, 235, 0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      position: relative;
+    }
+    .testimonial-quote {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .testimonial-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .cta-section {
+      background: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%);
+      color: white;
+      padding: 80px 24px;
+      text-align: center;
+      margin-top: 80px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin: 48px 0;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-light);
+    }
+    .pricing-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .pricing-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 10px 40px rgba(37, 99, 235, 0.2);
+      transform: scale(1.05);
+    }
+    .pricing-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+    .price {
+      font-size: 56px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 24px 0;
+    }
+    @media (max-width: 768px) {
+      .hero-title { font-size: 32px; }
+      .hero-subtitle { font-size: 16px; }
+      .section-title { font-size: 28px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h1 class="hero-title">
+        Know Your UX Maturity Score in Minutes, Not Weeks
+      </h1>
+      <p class="hero-subtitle">
+        Get a comprehensive AI-powered assessment of your organization's UX maturity with actionable insights and competitive benchmarks. Join 50+ companies already improving their user experience.
+      </p>
+      <button class="hero-cta">
+        🚀 Get Your Free Assessment
+      </button>
+      <p style="margin-top: 24px; font-size: 14px; opacity: 0.8;">
+        ✓ Free assessment • ✓ 15-minute survey • ✓ Detailed report in 48 hours
+      </p>
+    </div>
+  </section>
+
+  <!-- Trust Bar -->
+  <div class="trust-bar">
+    <p style="font-size: 13px; color: var(--text-light); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Trusted by leading Czech companies</p>
+    <div class="trust-logos">
+      <div style="font-size: 24px; font-weight: 700; color: var(--text-light);">Heureka</div>
+      <div style="font-size: 24px; font-weight: 700; color: var(--text-light);">TechCorp</div>
+      <div style="font-size: 24px; font-weight: 700; color: var(--text-light);">DesignHub</div>
+      <div style="font-size: 24px; font-weight: 700; color: var(--text-light);">StartupX</div>
+      <div style="font-size: 24px; font-weight: 700; color: var(--text-light);">RetailPro</div>
+    </div>
+  </div>
+
+  <!-- What You Get Section -->
+  <main style="max-width: 1200px; margin: 0 auto; padding: 80px 24px;">
+    <h2 class="section-title">What You'll Get</h2>
+    <p class="section-subtitle">
+      A complete picture of your UX maturity with data-driven insights and actionable recommendations
+    </p>
+
+    <div class="grid grid-3" style="margin-bottom: 80px;">
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3 class="feature-title">Overall Maturity Score</h3>
+        <p class="feature-description">
+          Your position on the NN/g 6-Level UX Maturity Scale with detailed factor breakdown across Strategy, Culture, Process, and Outcomes.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3 class="feature-title">Department Analysis</h3>
+        <p class="feature-description">
+          Understand UX maturity across all teams—from Design and Engineering to Sales and Management—to identify strengths and gaps.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3 class="feature-title">Industry Benchmarks</h3>
+        <p class="feature-description">
+          See how you compare to similar companies in your industry and size category with anonymous competitive data.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💡</div>
+        <h3 class="feature-title">Expert Recommendations</h3>
+        <p class="feature-description">
+          AI-powered, human-reviewed recommendations tailored to your specific gaps and opportunities for improvement.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3 class="feature-title">Professional Report</h3>
+        <p class="feature-description">
+          Download a beautifully designed 15-20 page PDF report perfect for sharing with executives and stakeholders.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3 class="feature-title">Track Progress</h3>
+        <p class="feature-description">
+          Return annually to reassess and track your improvement over time with historical data and trend analysis.
+        </p>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-subtitle">
+      Simple 3-step process to get your comprehensive UX maturity assessment
+    </p>
+
+    <div style="display: flex; flex-direction: column; gap: 24px; margin-bottom: 80px;">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <div>
+          <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 12px; color: var(--text);">
+            Complete the Assessment
+          </h3>
+          <p style="font-size: 15px; line-height: 1.7; color: var(--text-light); margin-bottom: 16px;">
+            Fill out our comprehensive survey covering company profile and UX practices. Takes only <strong>15 minutes</strong> and involves key team members from different departments.
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <span class="badge badge-blue">13 Questions</span>
+            <span class="badge badge-blue">Multiple Departments</span>
+            <span class="badge badge-blue">15 Minutes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <div>
+          <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 12px; color: var(--text);">
+            We Analyze Your Data
+          </h3>
+          <p style="font-size: 15px; line-height: 1.7; color: var(--text-light); margin-bottom: 16px;">
+            Our AI-powered system processes your responses, calculates maturity scores, compares you to industry benchmarks, and generates personalized insights. All reviewed by our UX experts.
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <span class="badge badge-success">AI-Powered</span>
+            <span class="badge badge-success">Human-Reviewed</span>
+            <span class="badge badge-success">48 Hours</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <div>
+          <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 12px; color: var(--text);">
+            Get Your Report
+          </h3>
+          <p style="font-size: 15px; line-height: 1.7; color: var(--text-light); margin-bottom: 16px;">
+            Access your interactive dashboard and download a professional PDF report. View benchmarks, track progress over time, and share insights with your team and stakeholders.
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <span class="badge badge-warning">Interactive Dashboard</span>
+            <span class="badge badge-warning">PDF Download</span>
+            <span class="badge badge-warning">Lifetime Access</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(59, 130, 246, 0.02)); padding: 60px 40px; border-radius: 24px; margin-bottom: 80px;">
+      <h2 class="section-title">Proven Results</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Companies Assessed</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">3.4</div>
+          <div class="stat-label">Average Industry Score</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">48h</div>
+          <div class="stat-label">Report Delivery Time</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">95%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benefits Section -->
+    <h2 class="section-title">Why Assess Your UX Maturity?</h2>
+    <p class="section-subtitle">
+      Understanding your UX maturity is the first step to building better products and stronger teams
+    </p>
+
+    <div class="grid grid-2" style="margin-bottom: 80px;">
+      <div class="benefit-item">
+        <div class="benefit-icon">🎯</div>
+        <div>
+          <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--text);">
+            Identify Hidden Gaps
+          </h3>
+          <p style="font-size: 14px; line-height: 1.6; color: var(--text-light); margin: 0;">
+            Discover exactly where your UX practice is strong and where you need improvement—before problems impact your business.
+          </p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">📊</div>
+        <div>
+          <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--text);">
+            Justify UX Investment
+          </h3>
+          <p style="font-size: 14px; line-height: 1.6; color: var(--text-light); margin: 0;">
+            Use data and benchmarks to make the business case for UX resources, tools, and team growth to executives.
+          </p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">🚀</div>
+        <div>
+          <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--text);">
+            Accelerate Improvement
+          </h3>
+          <p style="font-size: 14px; line-height: 1.6; color: var(--text-light); margin: 0;">
+            Get specific, actionable recommendations on how to level up—from quick wins to strategic initiatives.
+          </p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">🏆</div>
+        <div>
+          <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--text);">
+            Beat Competitors
+          </h3>
+          <p style="font-size: 14px; line-height: 1.6; color: var(--text-light); margin: 0;">
+            See how you stack up against similar companies and identify opportunities to differentiate through better UX.
+          </p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">📈</div>
+        <div>
+          <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--text);">
+            Track Progress
+          </h3>
+          <p style="font-size: 14px; line-height: 1.6; color: var(--text-light); margin: 0;">
+            Return annually to measure improvement and prove the ROI of your UX investments over time.
+          </p>
+        </div>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">🤝</div>
+        <div>
+          <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--text);">
+            Align Your Team
+          </h3>
+          <p style="font-size: 14px; line-height: 1.6; color: var(--text-light); margin: 0;">
+            Create shared understanding across departments about UX priorities and build consensus on next steps.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <h2 class="section-title">What Companies Say</h2>
+    <p class="section-subtitle">
+      Join leading organizations who've used our assessment to improve their UX practice
+    </p>
+
+    <div class="grid grid-3" style="margin-bottom: 80px;">
+      <div class="testimonial-card">
+        <div style="font-size: 40px; color: var(--primary); margin-bottom: 16px; opacity: 0.3;">"</div>
+        <p class="testimonial-quote">
+          "The assessment gave us exactly what we needed—clear data showing where to invest in our UX practice. We've already implemented 3 of the recommendations."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JK</div>
+          <div>
+            <div style="font-weight: 600; margin-bottom: 4px;">Jana Kovářová</div>
+            <div style="font-size: 13px; color: var(--text-light);">Head of Product, TechCorp</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div style="font-size: 40px; color: var(--primary); margin-bottom: 16px; opacity: 0.3;">"</div>
+        <p class="testimonial-quote">
+          "Fantastic insights! The benchmarking data was eye-opening. We didn't realize we were behind the industry average in several areas."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">PM</div>
+          <div>
+            <div style="font-weight: 600; margin-bottom: 4px;">Petr Malý</div>
+            <div style="font-size: 13px; color: var(--text-light);">CTO, StartupX</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div style="font-size: 40px; color: var(--primary); margin-bottom: 16px; opacity: 0.3;">"</div>
+        <p class="testimonial-quote">
+          "The report helped us get budget approval for our first dedicated UX researcher. The executive team couldn't argue with the data."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">LH</div>
+          <div>
+            <div style="font-weight: 600; margin-bottom: 4px;">Lucie Horáková</div>
+            <div style="font-size: 13px; color: var(--text-light);">Design Lead, DesignHub</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pricing Section -->
+    <h2 class="section-title">Simple, Transparent Pricing</h2>
+    <p class="section-subtitle">
+      Choose the plan that fits your needs
+    </p>
+
+    <div class="grid grid-3" style="margin-bottom: 80px;">
+      <div class="pricing-card">
+        <h3 style="font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 8px;">Free Assessment</h3>
+        <p style="font-size: 14px; color: var(--text-light); margin-bottom: 24px;">Perfect for getting started</p>
+        <div class="price">€0</div>
+        <p style="font-size: 13px; color: var(--text-light); margin-bottom: 32px;">One-time assessment</p>
+        <ul style="list-style: none; padding: 0; margin-bottom: 32px; text-align: left;">
+          <li style="padding: 8px 0; font-size: 14px;">✓ UX Maturity Score</li>
+          <li style="padding: 8px 0; font-size: 14px;">✓ Factor Breakdown</li>
+          <li style="padding: 8px 0; font-size: 14px;">✓ Department Analysis</li>
+          <li style="padding: 8px 0; font-size: 14px;">✓ Basic Recommendations</li>
+          <li style="padding: 8px 0; font-size: 14px;">✓ PDF Report</li>
+        </ul>
+        <button class="btn btn-secondary" style="width: 100%;">Start Free Assessment</button>
+      </div>
+
+      <div class="pricing-card featured">
+        <div style="background: var(--primary); color: white; padding: 6px 16px; border-radius: 20px; display: inline-block; font-size: 12px; font-weight: 600; margin-bottom: 16px;">MOST POPULAR</div>
+        <h3 style="font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 8px;">Professional</h3>
+        <p style="font-size: 14px; color: var(--text-light); margin-bottom: 24px;">Deep insights + consulting</p>
+        <div class="price">€2,500</div>
+        <p style="font-size: 13px; color: var(--text-light); margin-bottom: 32px;">One-time + 2-hour consultation</p>
+        <ul style="list-style: none; padding: 0; margin-bottom: 32px; text-align: left;">
+          <li style="padding: 8px 0; font-size: 14px;"><strong>✓ Everything in Free</strong></li>
+          <li style="padding: 8px 0; font-size: 14px;">✓ Industry Benchmarking</li>
+          <li style="padding: 8px 0; font-size: 14px;">✓ Custom Recommendations</li>
+          <li style="padding: 8px 0; font-size: 14px;">✓ Priority Processing (24h)</li>
+          <li style="padding: 8px 0; font-size: 14px;">✓ 2-Hour Consulting Session</li>
+          <li style="padding: 8px 0; font-size: 14px;">✓ Executive Presentation</li>
+        </ul>
+        <button class="btn btn-primary" style="width: 100%;">Get Professional Plan</button>
+      </div>
+
+      <div class="pricing-card">
+        <h3 style="font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 8px;">Enterprise</h3>
+        <p style="font-size: 14px; color: var(--text-light); margin-bottom: 24px;">Continuous improvement</p>
+        <div class="price">€8,000</div>
+        <p style="font-size: 13px; color: var(--text-light); margin-bottom: 32px;">Annual subscription</p>
+        <ul style="list-style: none; padding: 0; margin-bottom: 32px; text-align: left;">
+          <li style="padding: 8px 0; font-size: 14px;"><strong>✓ Everything in Professional</strong></li>
+          <li style="padding: 8px 0; font-size: 14px;">✓ Quarterly Reassessments</li>
+          <li style="padding: 8px 0; font-size: 14px;">✓ Progress Tracking</li>
+          <li style="padding: 8px 0; font-size: 14px;">✓ Dedicated Account Manager</li>
+          <li style="padding: 8px 0; font-size: 14px;">✓ Custom Training Workshops</li>
+          <li style="padding: 8px 0; font-size: 14px;">✓ Ongoing Consulting Support</li>
+        </ul>
+        <button class="btn btn-secondary" style="width: 100%;">Contact Sales</button>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div style="max-width: 800px; margin: 0 auto;">
+      <div class="card" style="margin-bottom: 16px;">
+        <details style="cursor: pointer;">
+          <summary style="font-weight: 600; padding: 8px 0; color: var(--text);">
+            How long does the assessment take?
+          </summary>
+          <p style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.7; color: var(--text-light);">
+            The survey takes approximately 15 minutes to complete. We recommend involving team members from different departments (Design, Product, Engineering, Management) to get a comprehensive view. After submission, you'll receive your report within 48 hours.
+          </p>
+        </details>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <details style="cursor: pointer;">
+          <summary style="font-weight: 600; padding: 8px 0; color: var(--text);">
+            Is the assessment really free?
+          </summary>
+          <p style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.7; color: var(--text-light);">
+            Yes! The basic assessment and report are completely free with no credit card required. We offer paid options if you want deeper insights, benchmarking data, or consulting support, but these are optional.
+          </p>
+        </details>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <details style="cursor: pointer;">
+          <summary style="font-weight: 600; padding: 8px 0; color: var(--text);">
+            What is the NN/g 6-Level UX Maturity Scale?
+          </summary>
+          <p style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.7; color: var(--text-light);">
+            It's an industry-standard framework developed by Nielsen Norman Group that measures UX maturity across six levels: Absent, Limited, Emergent, Structured, Integrated, and User-Driven. We assess your organization across four key factors: Strategy, Culture, Process, and Outcomes.
+          </p>
+        </details>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <details style="cursor: pointer;">
+          <summary style="font-weight: 600; padding: 8px 0; color: var(--text);">
+            How is my data used and protected?
+          </summary>
+          <p style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.7; color: var(--text-light);">
+            Your data is securely stored in EU-based servers and is GDPR compliant. We use anonymized data for industry benchmarks, but your company name and specific details are never shared. You maintain full control over who sees your report.
+          </p>
+        </details>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <details style="cursor: pointer;">
+          <summary style="font-weight: 600; padding: 8px 0; color: var(--text);">
+            Can I reassess my UX maturity later?
+          </summary>
+          <p style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.7; color: var(--text-light);">
+            Absolutely! We recommend reassessing annually to track your progress. Your historical data is preserved so you can see improvement over time. Enterprise plans include quarterly reassessments.
+          </p>
+        </details>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <details style="cursor: pointer;">
+          <summary style="font-weight: 600; padding: 8px 0; color: var(--text);">
+            What happens after I complete the assessment?
+          </summary>
+          <p style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.7; color: var(--text-light);">
+            You'll receive an email notification when your report is ready (typically within 48 hours). You can then log in to view your interactive dashboard, download your PDF report, and explore benchmarking data. There's no obligation to purchase additional services.
+          </p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <!-- Final CTA Section -->
+  <section class="cta-section">
+    <div style="max-width: 900px; margin: 0 auto;">
+      <h2 style="font-size: 40px; font-weight: 700; margin-bottom: 24px;">
+        Ready to Discover Your UX Maturity?
+      </h2>
+      <p style="font-size: 20px; margin-bottom: 40px; opacity: 0.95;">
+        Join 50+ companies who've used our assessment to improve their UX practice and build better products.
+      </p>
+      <button class="hero-cta">
+        🚀 Start Your Free Assessment
+      </button>
+      <p style="margin-top: 24px; font-size: 14px; opacity: 0.8;">
+        No credit card required • Takes 15 minutes • Report in 48 hours
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: var(--surface); border-top: 1px solid var(--border); padding: 48px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div class="grid grid-4" style="margin-bottom: 40px;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 16px;">U</div>
+            <span style="font-weight: 600;">UX Maturity Platform</span>
+          </div>
+          <p style="font-size: 13px; color: var(--text-light); line-height: 1.6;">
+            Helping organizations measure and improve their UX maturity with AI-powered assessments.
+          </p>
+        </div>
+
+        <div>
+          <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 16px; color: var(--text);">Product</h4>
+          <ul style="list-style: none; padding: 0; margin: 0;">
+            <li style="margin-bottom: 8px;"><a href="#" style="font-size: 13px; color: var(--text-light); text-decoration: none;">How It Works</a></li>
+            <li style="margin-bottom: 8px;"><a href="#" style="font-size: 13px; color: var(--text-light); text-decoration: none;">Pricing</a></li>
+            <li style="margin-bottom: 8px;"><a href="#" style="font-size: 13px; color: var(--text-light); text-decoration: none;">Sample Report</a></li>
+            <li style="margin-bottom: 8px;"><a href="#" style="font-size: 13px; color: var(--text-light); text-decoration: none;">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 16px; color: var(--text);">Company</h4>
+          <ul style="list-style: none; padding: 0; margin: 0;">
+            <li style="margin-bottom: 8px;"><a href="#" style="font-size: 13px; color: var(--text-light); text-decoration: none;">About 2F</a></li>
+            <li style="margin-bottom: 8px;"><a href="#" style="font-size: 13px; color: var(--text-light); text-decoration: none;">Our Services</a></li>
+            <li style="margin-bottom: 8px;"><a href="#" style="font-size: 13px; color: var(--text-light); text-decoration: none;">Case Studies</a></li>
+            <li style="margin-bottom: 8px;"><a href="#" style="font-size: 13px; color: var(--text-light); text-decoration: none;">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 16px; color: var(--text);">Resources</h4>
+          <ul style="list-style: none; padding: 0; margin: 0;">
+            <li style="margin-bottom: 8px;"><a href="#" style="font-size: 13px; color: var(--text-light); text-decoration: none;">Industry Report</a></li>
+            <li style="margin-bottom: 8px;"><a href="#" style="font-size: 13px; color: var(--text-light); text-decoration: none;">UX Maturity Guide</a></li>
+            <li style="margin-bottom: 8px;"><a href="#" style="font-size: 13px; color: var(--text-light); text-decoration: none;">Blog</a></li>
+            <li style="margin-bottom: 8px;"><a href="#" style="font-size: 13px; color: var(--text-light); text-decoration: none;">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="padding-top: 32px; border-top: 1px solid var(--border); text-align: center;">
+        <p style="font-size: 13px; color: var(--text-light);">
+          © 2026 2F. All rights reserved. • Powered by AI • Hosted in EU
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

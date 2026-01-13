@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Your Organization's True UX Maturity | 2F</title>
+  <script>
+    // Authentication check
+    if (sessionStorage.getItem('ux_mockup_auth') !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Landing Page V2 Styles - Best of Both Worlds */
+    body {
+      background: #FFF5F5;
+    }
+
+    .hero-v2 {
+      background: linear-gradient(180deg, #FFF5F5 0%, #FFFFFF 100%);
+      padding: 100px 24px 80px;
+      text-align: center;
+    }
+
+    .hero-v2-title {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #1E293B;
+    }
+
+    .hero-v2-subtitle {
+      font-size: 20px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      color: #64748B;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-v2-details {
+      font-size: 16px;
+      color: #64748B;
+      margin-bottom: 40px;
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 40px;
+      font-size: 18px;
+      font-weight: 600;
+      background: #1E293B;
+      color: white;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .cta-primary:hover {
+      background: #0F172A;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(30, 41, 59, 0.3);
+    }
+
+    .trust-section {
+      background: white;
+      padding: 40px 24px;
+      text-align: center;
+      border-top: 1px solid #E2E8F0;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .stat-item-v2 {
+      text-align: center;
+    }
+
+    .stat-number-v2 {
+      font-size: 40px;
+      font-weight: 700;
+      color: #2563EB;
+      margin-bottom: 4px;
+    }
+
+    .stat-label-v2 {
+      font-size: 14px;
+      color: #64748B;
+    }
+
+    .section-v2 {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .section-v2-title {
+      font-size: 40px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 16px;
+      color: #1E293B;
+      line-height: 1.2;
+    }
+
+    .section-v2-subtitle {
+      font-size: 18px;
+      text-align: center;
+      color: #64748B;
+      margin-bottom: 60px;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .feature-grid-v2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+
+    .feature-screenshot {
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      border: 1px solid #E2E8F0;
+    }
+
+    .feature-content h3 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #1E293B;
+    }
+
+    .feature-content p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #64748B;
+      margin-bottom: 20px;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .feature-list li {
+      padding: 12px 0;
+      font-size: 15px;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .feature-list li:before {
+      content: "✓";
+      color: #10B981;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-bottom: 80px;
+    }
+
+    .benefit-card-v2 {
+      background: white;
+      padding: 32px;
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+      transition: all 0.3s;
+    }
+
+    .benefit-card-v2:hover {
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      transform: translateY(-4px);
+    }
+
+    .benefit-icon-v2 {
+      font-size: 40px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .benefit-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #1E293B;
+    }
+
+    .benefit-description {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #64748B;
+    }
+
+    .testimonial-section {
+      background: white;
+      padding: 80px 24px;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .testimonial-v2 {
+      background: #FFF5F5;
+      padding: 40px;
+      border-radius: 12px;
+      position: relative;
+    }
+
+    .testimonial-quote-v2 {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #1E293B;
+      margin-bottom: 32px;
+      font-style: italic;
+    }
+
+    .testimonial-author-v2 {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .testimonial-photo {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #CBD5E1;
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      font-size: 15px;
+      color: #1E293B;
+      margin-bottom: 4px;
+    }
+
+    .testimonial-role {
+      font-size: 13px;
+      color: #64748B;
+    }
+
+    .pricing-section {
+      background: #FFF5F5;
+      padding: 80px 24px;
+    }
+
+    .pricing-grid-v2 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .pricing-card-v2 {
+      background: white;
+      border: 2px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 40px;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .pricing-card-v2:hover {
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .pricing-card-v2.featured {
+      border-color: #2563EB;
+      box-shadow: 0 10px 40px rgba(37, 99, 235, 0.15);
+    }
+
+    .pricing-badge {
+      background: #2563EB;
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pricing-name {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1E293B;
+      margin-bottom: 12px;
+    }
+
+    .pricing-price {
+      font-size: 48px;
+      font-weight: 700;
+      color: #1E293B;
+      margin: 24px 0;
+    }
+
+    .pricing-period {
+      font-size: 14px;
+      color: #64748B;
+      margin-bottom: 32px;
+    }
+
+    .pricing-features {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 32px;
+    }
+
+    .pricing-features li {
+      padding: 10px 0;
+      font-size: 14px;
+      color: #475569;
+      display: flex;
+      align-items: start;
+      gap: 12px;
+    }
+
+    .pricing-features li:before {
+      content: "✓";
+      color: #10B981;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .cta-section-v2 {
+      background: #1E293B;
+      color: white;
+      padding: 100px 24px;
+      text-align: center;
+    }
+
+    .cta-section-v2 h2 {
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .cta-section-v2 p {
+      font-size: 18px;
+      margin-bottom: 40px;
+      opacity: 0.9;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-white {
+      background: white;
+      color: #1E293B;
+      padding: 18px 40px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .cta-white:hover {
+      background: #F1F5F9;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+    }
+
+    .faq-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .faq-item {
+      background: white;
+      padding: 32px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .faq-question {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1E293B;
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .faq-answer {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #64748B;
+    }
+
+    @media (max-width: 768px) {
+      .hero-v2-title { font-size: 36px; }
+      .section-v2-title { font-size: 32px; }
+      .feature-grid-v2 { grid-template-columns: 1fr; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .pricing-grid-v2 { grid-template-columns: 1fr; }
+      .stats-bar { gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero-v2">
+    <div style="max-width: 900px; margin: 0 auto;">
+      <h1 class="hero-v2-title">
+        Discover your organization's true UX maturity
+      </h1>
+      <p class="hero-v2-subtitle">
+        UX is more than just good design—it's about how your entire organization works. We'll show you exactly where you stand and how to improve.
+      </p>
+      <p class="hero-v2-details">
+        <strong>13 questions</strong> • <strong>15 minutes</strong> to complete • <strong>Report in 48 hours</strong>
+      </p>
+      <a href="#" class="cta-primary">Get Started for Free</a>
+      <p style="margin-top: 20px; font-size: 14px; color: #94A3B8;">
+        ✓ No credit card required  •  ✓ Free professional report  •  ✓ Used by 50+ companies
+      </p>
+    </div>
+  </section>
+
+  <!-- Trust Bar with Stats -->
+  <section class="trust-section">
+    <p style="font-size: 13px; color: #94A3B8; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 20px;">
+      Trusted by leading organizations
+    </p>
+    <div style="display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; margin-bottom: 40px; opacity: 0.5;">
+      <div style="font-size: 20px; font-weight: 700; color: #64748B;">Heureka</div>
+      <div style="font-size: 20px; font-weight: 700; color: #64748B;">TechCorp</div>
+      <div style="font-size: 20px; font-weight: 700; color: #64748B;">DesignHub</div>
+      <div style="font-size: 20px; font-weight: 700; color: #64748B;">StartupX</div>
+      <div style="font-size: 20px; font-weight: 700; color: #64748B;">RetailPro</div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item-v2">
+        <div class="stat-number-v2">50+</div>
+        <div class="stat-label-v2">Companies Assessed</div>
+      </div>
+      <div class="stat-item-v2">
+        <div class="stat-number-v2">3.4</div>
+        <div class="stat-label-v2">Industry Average Score</div>
+      </div>
+      <div class="stat-item-v2">
+        <div class="stat-number-v2">48h</div>
+        <div class="stat-label-v2">Report Delivery</div>
+      </div>
+      <div class="stat-item-v2">
+        <div class="stat-number-v2">95%</div>
+        <div class="stat-label-v2">Client Satisfaction</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Help You See UX Across Departments -->
+  <section class="section-v2">
+    <h2 class="section-v2-title">
+      We help you understand how UX impacts every part of your organization
+    </h2>
+    <p class="section-v2-subtitle">
+      From strategy to execution, we analyze your entire organization—not just your design team
+    </p>
+
+    <!-- Feature 1: Discover Department Scores -->
+    <div class="feature-grid-v2">
+      <div class="feature-content">
+        <h3>Discover department scores</h3>
+        <p>
+          See how UX maturity varies across teams—from Design and Product to Sales and Management. Identify which departments need support and which are leading the way.
+        </p>
+        <ul class="feature-list">
+          <li>Compare all departments side-by-side</li>
+          <li>Spot gaps between teams</li>
+          <li>Understand where to invest resources</li>
+          <li>Track improvement over time</li>
+        </ul>
+      </div>
+      <div>
+        <div class="feature-screenshot" style="width: 100%; background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%); padding: 40px; position: relative; overflow: hidden;">
+          <div style="background: white; border-radius: 8px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid #E2E8F0;">
+              <span style="font-size: 18px; font-weight: 600; color: #1E293B;">Department Scores</span>
+              <span style="font-size: 12px; color: #64748B;">Updated Jan 2026</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="font-size: 13px; color: #64748B; width: 120px;">Product Design</span>
+                <div style="flex: 1; height: 12px; background: #E2E8F0; border-radius: 6px; overflow: hidden;">
+                  <div style="height: 100%; width: 75%; background: #10B981; border-radius: 6px;"></div>
+                </div>
+                <span style="font-size: 18px; font-weight: 700; color: #10B981; width: 50px; text-align: right;">4.5</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="font-size: 13px; color: #64748B; width: 120px;">Management</span>
+                <div style="flex: 1; height: 12px; background: #E2E8F0; border-radius: 6px; overflow: hidden;">
+                  <div style="height: 100%; width: 68%; background: #2563EB; border-radius: 6px;"></div>
+                </div>
+                <span style="font-size: 18px; font-weight: 700; color: #2563EB; width: 50px; text-align: right;">4.1</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="font-size: 13px; color: #64748B; width: 120px;">Engineering</span>
+                <div style="flex: 1; height: 12px; background: #E2E8F0; border-radius: 6px; overflow: hidden;">
+                  <div style="height: 100%; width: 62%; background: #2563EB; border-radius: 6px;"></div>
+                </div>
+                <span style="font-size: 18px; font-weight: 700; color: #2563EB; width: 50px; text-align: right;">3.7</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="font-size: 13px; color: #64748B; width: 120px;">Sales</span>
+                <div style="flex: 1; height: 12px; background: #E2E8F0; border-radius: 6px; overflow: hidden;">
+                  <div style="height: 100%; width: 47%; background: #F59E0B; border-radius: 6px;"></div>
+                </div>
+                <span style="font-size: 18px; font-weight: 700; color: #F59E0B; width: 50px; text-align: right;">2.8</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 2: Find Your Biggest Opportunities -->
+    <div class="feature-grid-v2" style="direction: rtl;">
+      <div style="direction: ltr;">
+        <div class="feature-screenshot" style="width: 100%; background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%); padding: 40px;">
+          <div style="background: white; border-radius: 8px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid #E2E8F0;">
+              <span style="font-size: 18px; font-weight: 600; color: #1E293B;">Top Improvement Opportunities</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div style="background: rgba(239, 68, 68, 0.05); border-left: 4px solid #EF4444; padding: 16px; border-radius: 6px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 14px; font-weight: 600; color: #1E293B;">Standardize UX Process</span>
+                  <span style="background: #EF4444; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">HIGH</span>
+                </div>
+                <p style="font-size: 12px; color: #64748B; margin: 0;">Impact: €45K • Timeline: 3 months</p>
+              </div>
+              <div style="background: rgba(245, 158, 11, 0.05); border-left: 4px solid #F59E0B; padding: 16px; border-radius: 6px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 14px; font-weight: 600; color: #1E293B;">Build Design System</span>
+                  <span style="background: #F59E0B; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">MEDIUM</span>
+                </div>
+                <p style="font-size: 12px; color: #64748B; margin: 0;">Impact: €30K • Timeline: 4 months</p>
+              </div>
+              <div style="background: rgba(37, 99, 235, 0.05); border-left: 4px solid #2563EB; padding: 16px; border-radius: 6px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 14px; font-weight: 600; color: #1E293B;">UX Metrics Dashboard</span>
+                  <span style="background: #2563EB; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">QUICK WIN</span>
+                </div>
+                <p style="font-size: 12px; color: #64748B; margin: 0;">Impact: €15K • Timeline: 1 month</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-content" style="direction: ltr;">
+        <h3>Find your biggest opportunities</h3>
+        <p>
+          Our AI-powered analysis identifies exactly where you can improve—with specific, actionable recommendations ranked by impact.
+        </p>
+        <ul class="feature-list">
+          <li>Prioritized improvement roadmap</li>
+          <li>Quick wins vs. long-term initiatives</li>
+          <li>Budget estimates for each recommendation</li>
+          <li>Success metrics to track progress</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Feature 3: Get Detailed Reports -->
+    <div class="feature-grid-v2">
+      <div class="feature-content">
+        <h3>Get comprehensive reports</h3>
+        <p>
+          Professional 15-20 page PDF reports with executive summaries, factor breakdowns, and visual data—perfect for sharing with stakeholders and leadership.
+        </p>
+        <ul class="feature-list">
+          <li>Download and share anytime</li>
+          <li>Executive-ready presentation format</li>
+          <li>Department-level insights</li>
+          <li>Historical tracking across assessments</li>
+        </ul>
+      </div>
+      <div>
+        <div class="feature-screenshot" style="width: 100%; background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%); padding: 40px;">
+          <div style="background: white; border-radius: 8px; padding: 32px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            <div style="text-align: center; margin-bottom: 24px;">
+              <div style="display: inline-block; background: linear-gradient(135deg, #2563EB, #3B82F6); color: white; padding: 60px 40px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(37,99,235,0.2);">
+                <div style="font-size: 64px; font-weight: 700; margin-bottom: 8px;">3.8</div>
+                <div style="font-size: 18px; font-weight: 600;">Overall Maturity</div>
+                <div style="font-size: 14px; opacity: 0.9; margin-top: 4px;">Level 4: Managed</div>
+              </div>
+              <div style="font-size: 16px; font-weight: 600; color: #1E293B; margin-top: 16px;">UX Maturity Assessment Report</div>
+              <div style="font-size: 13px; color: #64748B;">TechCorp s.r.o. • January 2026</div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px;">
+              <div style="background: #F8FAFC; padding: 12px; border-radius: 6px; text-align: center;">
+                <div style="font-size: 24px; font-weight: 700; color: #2563EB;">4.2</div>
+                <div style="font-size: 11px; color: #64748B;">Strategy</div>
+              </div>
+              <div style="background: #F8FAFC; padding: 12px; border-radius: 6px; text-align: center;">
+                <div style="font-size: 24px; font-weight: 700; color: #10B981;">3.9</div>
+                <div style="font-size: 11px; color: #64748B;">Culture</div>
+              </div>
+              <div style="background: #F8FAFC; padding: 12px; border-radius: 6px; text-align: center;">
+                <div style="font-size: 24px; font-weight: 700; color: #F59E0B;">3.1</div>
+                <div style="font-size: 11px; color: #64748B;">Process</div>
+              </div>
+              <div style="background: #F8FAFC; padding: 12px; border-radius: 6px; text-align: center;">
+                <div style="font-size: 24px; font-weight: 700; color: #2563EB;">4.0</div>
+                <div style="font-size: 11px; color: #64748B;">Outcomes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Understand Opportunities Section -->
+  <section class="section-v2" style="background: white; padding: 80px 24px;">
+    <h2 class="section-v2-title">
+      Understand the opportunities for improvement
+    </h2>
+    <p class="section-v2-subtitle">
+      Our analysis doesn't just tell you scores—it shows you exactly what to do next
+    </p>
+
+    <div class="feature-grid-v2">
+      <div>
+        <div class="feature-screenshot" style="width: 100%; background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%); padding: 40px;">
+          <div style="background: white; border-radius: 8px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid #E2E8F0;">
+              <span style="font-size: 18px; font-weight: 600; color: #1E293B;">Cross-Functional Impact</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+              <div style="background: rgba(37, 99, 235, 0.05); border-radius: 8px; padding: 16px; border: 1px solid #E2E8F0;">
+                <div style="font-size: 28px; margin-bottom: 8px;">💼</div>
+                <div style="font-size: 14px; font-weight: 600; color: #1E293B; margin-bottom: 6px;">Sales</div>
+                <div style="font-size: 12px; color: #64748B; line-height: 1.5;">Better product demos with user insights</div>
+                <div style="margin-top: 10px; font-size: 13px; font-weight: 600; color: #2563EB;">+€25K opportunity</div>
+              </div>
+              <div style="background: rgba(16, 185, 129, 0.05); border-radius: 8px; padding: 16px; border: 1px solid #E2E8F0;">
+                <div style="font-size: 28px; margin-bottom: 8px;">📢</div>
+                <div style="font-size: 14px; font-weight: 600; color: #1E293B; margin-bottom: 6px;">Marketing</div>
+                <div style="font-size: 12px; color: #64748B; line-height: 1.5;">Data-driven messaging that resonates</div>
+                <div style="margin-top: 10px; font-size: 13px; font-weight: 600; color: #10B981;">+€18K opportunity</div>
+              </div>
+              <div style="background: rgba(245, 158, 11, 0.05); border-radius: 8px; padding: 16px; border: 1px solid #E2E8F0;">
+                <div style="font-size: 28px; margin-bottom: 8px;">🎧</div>
+                <div style="font-size: 14px; font-weight: 600; color: #1E293B; margin-bottom: 6px;">Support</div>
+                <div style="font-size: 12px; color: #64748B; line-height: 1.5;">Reduce tickets with better UX</div>
+                <div style="margin-top: 10px; font-size: 13px; font-weight: 600; color: #F59E0B;">+€32K opportunity</div>
+              </div>
+              <div style="background: rgba(139, 92, 246, 0.05); border-radius: 8px; padding: 16px; border: 1px solid #E2E8F0;">
+                <div style="font-size: 28px; margin-bottom: 8px;">⚙️</div>
+                <div style="font-size: 14px; font-weight: 600; color: #1E293B; margin-bottom: 6px;">Engineering</div>
+                <div style="font-size: 12px; color: #64748B; line-height: 1.5;">Clearer requirements, less rework</div>
+                <div style="margin-top: 10px; font-size: 13px; font-weight: 600; color: #8B5CF6;">+€40K opportunity</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-content">
+        <h3>See what UX impacts in other departments</h3>
+        <p>
+          Discover how UX thinking can improve Sales effectiveness, Marketing campaigns, Customer Support satisfaction, and Engineering efficiency.
+        </p>
+        <ul class="feature-list">
+          <li>Cross-functional UX opportunities</li>
+          <li>Department-specific recommendations</li>
+          <li>Business impact estimates</li>
+          <li>Implementation difficulty ratings</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature-grid-v2" style="direction: rtl; margin-top: 80px;">
+      <div class="feature-content" style="direction: ltr;">
+        <h3>Get actionable tips for improvement</h3>
+        <p>
+          Stop guessing what to fix. Our AI-powered system analyzes your responses against 50+ company benchmarks and provides specific, prioritized actions.
+        </p>
+        <ul class="feature-list">
+          <li>Step-by-step improvement plans</li>
+          <li>Resource requirements and budgets</li>
+          <li>Expected timeline for each initiative</li>
+          <li>Success stories from similar companies</li>
+        </ul>
+      </div>
+      <div style="direction: ltr;">
+        <div class="feature-screenshot" style="width: 100%; background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%); padding: 40px;">
+          <div style="background: white; border-radius: 8px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid #E2E8F0;">
+              <span style="font-size: 18px; font-weight: 600; color: #1E293B;">Recommended Action Plan</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div style="display: flex; gap: 12px; padding: 14px; background: #F8FAFC; border-radius: 6px; border: 1px solid #E2E8F0;">
+                <div style="background: #2563EB; color: white; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">1</div>
+                <div style="flex: 1;">
+                  <div style="font-size: 14px; font-weight: 600; color: #1E293B; margin-bottom: 4px;">Document UX workflows</div>
+                  <div style="font-size: 11px; color: #64748B;">Budget: €5K • Timeline: 2 weeks • Difficulty: Easy</div>
+                </div>
+                <div style="font-size: 20px;">✓</div>
+              </div>
+              <div style="display: flex; gap: 12px; padding: 14px; background: #F8FAFC; border-radius: 6px; border: 1px solid #E2E8F0;">
+                <div style="background: #2563EB; color: white; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">2</div>
+                <div style="flex: 1;">
+                  <div style="font-size: 14px; font-weight: 600; color: #1E293B; margin-bottom: 4px;">Create design templates</div>
+                  <div style="font-size: 11px; color: #64748B;">Budget: €8K • Timeline: 3 weeks • Difficulty: Medium</div>
+                </div>
+                <div style="font-size: 20px;">→</div>
+              </div>
+              <div style="display: flex; gap: 12px; padding: 14px; background: #F8FAFC; border-radius: 6px; border: 1px solid #E2E8F0;">
+                <div style="background: #94A3B8; color: white; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">3</div>
+                <div style="flex: 1;">
+                  <div style="font-size: 14px; font-weight: 600; color: #64748B; margin-bottom: 4px;">Implement design system</div>
+                  <div style="font-size: 11px; color: #94A3B8;">Budget: €25K • Timeline: 3 months • Difficulty: Hard</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 12px; padding: 14px; background: #F8FAFC; border-radius: 6px; border: 1px solid #E2E8F0;">
+                <div style="background: #94A3B8; color: white; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">4</div>
+                <div style="flex: 1;">
+                  <div style="font-size: 14px; font-weight: 600; color: #64748B; margin-bottom: 4px;">Train cross-functional teams</div>
+                  <div style="font-size: 11px; color: #94A3B8;">Budget: €12K • Timeline: 2 months • Difficulty: Medium</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industry Benchmark Section -->
+  <section class="section-v2" style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(59, 130, 246, 0.02)); padding: 80px 24px;">
+    <h2 class="section-v2-title">
+      Compare yourself with industry leaders
+    </h2>
+    <p class="section-v2-subtitle">
+      See where you stand against similar companies in your industry and size category
+    </p>
+
+    <div class="feature-grid-v2">
+      <div class="feature-content">
+        <h3>Consult with our design expert team</h3>
+        <p>
+          Beyond the automated report, upgrade to work directly with our UX consultants. We'll help you interpret the data and create a customized improvement roadmap.
+        </p>
+        <ul class="feature-list">
+          <li>2-hour consultation session included</li>
+          <li>Custom implementation roadmap</li>
+          <li>Executive presentation preparation</li>
+          <li>Ongoing support and check-ins</li>
+        </ul>
+      </div>
+      <div>
+        <div class="feature-screenshot" style="width: 100%; background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%); padding: 40px;">
+          <div style="background: white; border-radius: 8px; padding: 32px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            <div style="text-align: center; margin-bottom: 32px;">
+              <div style="font-size: 48px; margin-bottom: 16px;">🎯</div>
+              <div style="font-size: 20px; font-weight: 600; color: #1E293B; margin-bottom: 8px;">Professional Consultation</div>
+              <div style="font-size: 14px; color: #64748B;">Expert guidance to accelerate your UX maturity journey</div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px;">
+              <div style="text-align: center; padding: 16px; background: #F8FAFC; border-radius: 8px;">
+                <div style="font-size: 32px; margin-bottom: 8px;">👥</div>
+                <div style="font-size: 12px; font-weight: 600; color: #1E293B;">Expert Team</div>
+              </div>
+              <div style="text-align: center; padding: 16px; background: #F8FAFC; border-radius: 8px;">
+                <div style="font-size: 32px; margin-bottom: 8px;">📋</div>
+                <div style="font-size: 12px; font-weight: 600; color: #1E293B;">Custom Roadmap</div>
+              </div>
+              <div style="text-align: center; padding: 16px; background: #F8FAFC; border-radius: 8px;">
+                <div style="font-size: 32px; margin-bottom: 8px;">📊</div>
+                <div style="font-size: 12px; font-weight: 600; color: #1E293B;">Exec Presentation</div>
+              </div>
+            </div>
+            <div style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(59, 130, 246, 0.02)); padding: 20px; border-radius: 8px; border: 1px solid #E2E8F0;">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                <div style="background: #2563EB; color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700;">2</div>
+                <div style="font-size: 14px; font-weight: 600; color: #1E293B;">Hours of Expert Consultation</div>
+              </div>
+              <div style="font-size: 13px; color: #64748B; line-height: 1.6;">
+                Work directly with our UX consultants to interpret your data, prioritize improvements, and create an actionable 6-month roadmap.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Grid -->
+  <section class="section-v2">
+    <h2 class="section-v2-title">
+      Why measure your UX maturity?
+    </h2>
+    <p class="section-v2-subtitle">
+      Understanding where you are is the first step to building better products and stronger teams
+    </p>
+
+    <div class="benefits-grid">
+      <div class="benefit-card-v2">
+        <span class="benefit-icon-v2">🎯</span>
+        <h3 class="benefit-title">Identify hidden gaps</h3>
+        <p class="benefit-description">
+          Discover exactly where your UX practice is strong and where you need improvement—before problems impact your business.
+        </p>
+      </div>
+
+      <div class="benefit-card-v2">
+        <span class="benefit-icon-v2">📊</span>
+        <h3 class="benefit-title">Justify UX investment</h3>
+        <p class="benefit-description">
+          Use data and benchmarks to make the business case for UX resources, tools, and team growth to executives.
+        </p>
+      </div>
+
+      <div class="benefit-card-v2">
+        <span class="benefit-icon-v2">🚀</span>
+        <h3 class="benefit-title">Accelerate improvement</h3>
+        <p class="benefit-description">
+          Get specific, actionable recommendations on how to level up—from quick wins to strategic initiatives.
+        </p>
+      </div>
+
+      <div class="benefit-card-v2">
+        <span class="benefit-icon-v2">🏆</span>
+        <h3 class="benefit-title">Beat competitors</h3>
+        <p class="benefit-description">
+          See how you stack up against similar companies and identify opportunities to differentiate through better UX.
+        </p>
+      </div>
+
+      <div class="benefit-card-v2">
+        <span class="benefit-icon-v2">📈</span>
+        <h3 class="benefit-title">Track progress over time</h3>
+        <p class="benefit-description">
+          Return annually to measure improvement and prove the ROI of your UX investments with historical data.
+        </p>
+      </div>
+
+      <div class="benefit-card-v2">
+        <span class="benefit-icon-v2">🤝</span>
+        <h3 class="benefit-title">Align your team</h3>
+        <p class="benefit-description">
+          Create shared understanding across departments about UX priorities and build consensus on next steps.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonial-section">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 class="section-v2-title">
+        Leaders who tried UX Maturity Checkup
+      </h2>
+      <p class="section-v2-subtitle">
+        Real feedback from organizations who've used our assessment to improve their UX practice
+      </p>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-v2">
+          <p class="testimonial-quote-v2">
+            "This really exceeded my expectations! The detailed breakdown by department showed us exactly where to focus our training budget. We've already seen improvement in our Process score."
+          </p>
+          <div class="testimonial-author-v2">
+            <div class="testimonial-photo" style="background: linear-gradient(135deg, #2563EB, #3B82F6); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px;">SJ</div>
+            <div>
+              <div class="testimonial-name">Šimon Jón</div>
+              <div class="testimonial-role">Head of Product, TechCorp</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-v2">
+          <p class="testimonial-quote-v2">
+            "I thought this would be just another generic survey. But the AI-powered insights were spot-on. The report gave us the data we needed to finally get buy-in for a dedicated UX team."
+          </p>
+          <div class="testimonial-author-v2">
+            <div class="testimonial-photo" style="background: linear-gradient(135deg, #10B981, #059669); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px;">KZ</div>
+            <div>
+              <div class="testimonial-name">Klára Zajíčková</div>
+              <div class="testimonial-role">Head of UX, StartupX</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-v2">
+          <p class="testimonial-quote-v2">
+            "What I appreciate is that they know how to guide and advise. The consultation session was invaluable—they helped us create a 6-month roadmap that our exec team actually approved."
+          </p>
+          <div class="testimonial-author-v2">
+            <div class="testimonial-photo" style="background: linear-gradient(135deg, #8B5CF6, #7C3AED); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px;">LN</div>
+            <div>
+              <div class="testimonial-name">Lucie Novotittlová</div>
+              <div class="testimonial-role">VP Design, DesignHub</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing-section">
+    <div>
+      <h2 class="section-v2-title">
+        Simple, transparent pricing
+      </h2>
+      <p class="section-v2-subtitle">
+        Start free and upgrade when you need deeper insights or expert guidance
+      </p>
+
+      <div class="pricing-grid-v2">
+        <!-- Free -->
+        <div class="pricing-card-v2">
+          <div class="pricing-name">Free Assessment</div>
+          <div class="pricing-price">€0</div>
+          <div class="pricing-period">Perfect for getting started</div>
+          <ul class="pricing-features">
+            <li>Complete 13-question assessment</li>
+            <li>UX maturity score (1-6 scale)</li>
+            <li>4 factor breakdown</li>
+            <li>Department-level analysis</li>
+            <li>Basic recommendations</li>
+            <li>Professional PDF report</li>
+            <li>Report in 48 hours</li>
+          </ul>
+          <button class="btn btn-secondary" style="width: 100%;">Start Free Assessment</button>
+        </div>
+
+        <!-- Professional -->
+        <div class="pricing-card-v2 featured">
+          <span class="pricing-badge">Most Popular</span>
+          <div class="pricing-name">Professional</div>
+          <div class="pricing-price">€2,500</div>
+          <div class="pricing-period">One-time + consultation</div>
+          <ul class="pricing-features">
+            <li><strong>Everything in Free, plus:</strong></li>
+            <li>Industry benchmarking data</li>
+            <li>Anonymous competitor comparison</li>
+            <li>Priority 24-hour delivery</li>
+            <li>AI-powered custom recommendations</li>
+            <li>2-hour expert consultation</li>
+            <li>Executive presentation deck</li>
+            <li>6-month improvement roadmap</li>
+          </ul>
+          <button class="btn btn-primary" style="width: 100%;">Get Professional Plan</button>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="pricing-card-v2">
+          <div class="pricing-name">Enterprise</div>
+          <div class="pricing-price">€8,000</div>
+          <div class="pricing-period">Annual subscription</div>
+          <ul class="pricing-features">
+            <li><strong>Everything in Professional, plus:</strong></li>
+            <li>Quarterly reassessments (4x/year)</li>
+            <li>Progress tracking & trending</li>
+            <li>Dedicated account manager</li>
+            <li>Unlimited consultation hours</li>
+            <li>Custom training workshops</li>
+            <li>Team onboarding support</li>
+            <li>Priority 24/7 support</li>
+          </ul>
+          <button class="btn btn-secondary" style="width: 100%;">Contact Sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <h2 class="section-v2-title">
+      Frequently asked questions
+    </h2>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        How long does the assessment take?
+        <span>→</span>
+      </div>
+      <div class="faq-answer">
+        The survey includes 13 questions and takes approximately 15 minutes to complete. We recommend involving team members from different departments (Design, Product, Engineering, Management) to get a comprehensive view of your organization. You'll receive your report within 48 hours.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        What is the NN/g 6-Level UX Maturity Scale?
+        <span>→</span>
+      </div>
+      <div class="faq-answer">
+        It's an industry-standard framework developed by Nielsen Norman Group that measures UX maturity across six levels: Absent (1), Limited (2), Emergent (3), Structured (4), Integrated (5), and User-Driven (6). We assess your organization across four key factors: Strategy, Culture, Process, and Outcomes.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        Is my data secure and private?
+        <span>→</span>
+      </div>
+      <div class="faq-answer">
+        Absolutely. Your data is encrypted and stored on EU-based servers (GDPR compliant). We use anonymized data for industry benchmarks, but your company name and specific details are never shared publicly. You maintain full control over who sees your report.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        Can I reassess my UX maturity later?
+        <span>→</span>
+      </div>
+      <div class="faq-answer">
+        Yes! We strongly recommend reassessing annually to track your progress. Your historical data is preserved so you can see improvement over time and prove ROI to stakeholders. Enterprise plans include quarterly reassessments.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        What makes your assessment different from others?
+        <span>→</span>
+      </div>
+      <div class="faq-answer">
+        Three things: (1) AI-powered analysis that learns from 50+ companies, (2) department-level insights showing UX maturity across your entire organization, not just design teams, and (3) industry-specific benchmarking data you can't get anywhere else.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        Do I need to purchase a paid plan?
+        <span>→</span>
+      </div>
+      <div class="faq-answer">
+        No! The free assessment gives you a complete professional report with your maturity score, factor breakdown, and basic recommendations. Paid plans add benchmarking, expert consultation, and ongoing support—but they're entirely optional.
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="cta-section-v2">
+    <div style="max-width: 800px; margin: 0 auto;">
+      <h2>It only takes a few seconds</h2>
+      <p>
+        Join 50+ organizations who've discovered their UX maturity and created data-driven improvement plans. Start your free assessment now.
+      </p>
+      <a href="#" class="cta-white">Get Started for Free</a>
+      <p style="margin-top: 24px; font-size: 14px; opacity: 0.7;">
+        ✓ No credit card required  •  ✓ 13 questions, 15 minutes  •  ✓ Report in 48 hours
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: #0F172A; color: white; padding: 60px 24px 40px;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 60px; margin-bottom: 60px;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+            <div style="width: 32px; height: 32px; background: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #1E293B; font-weight: 700; font-size: 16px;">U</div>
+            <span style="font-weight: 600; font-size: 16px;">UX Maturity Platform</span>
+          </div>
+          <p style="font-size: 14px; opacity: 0.7; line-height: 1.6;">
+            Helping organizations measure and improve their UX maturity with AI-powered assessments and expert guidance.
+          </p>
+          <div style="margin-top: 24px; display: flex; gap: 12px;">
+            <div style="font-size: 12px; background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 6px;">🔒 GDPR Compliant</div>
+            <div style="font-size: 12px; background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 6px;">🇪🇺 EU Hosted</div>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 20px;">Product</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; opacity: 0.7;">
+            <li style="margin-bottom: 12px;"><a href="#" style="color: white; text-decoration: none;">How It Works</a></li>
+            <li style="margin-bottom: 12px;"><a href="#" style="color: white; text-decoration: none;">Pricing</a></li>
+            <li style="margin-bottom: 12px;"><a href="#" style="color: white; text-decoration: none;">Sample Report</a></li>
+            <li style="margin-bottom: 12px;"><a href="#" style="color: white; text-decoration: none;">Industry Benchmark</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 20px;">Company</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; opacity: 0.7;">
+            <li style="margin-bottom: 12px;"><a href="#" style="color: white; text-decoration: none;">About 2F</a></li>
+            <li style="margin-bottom: 12px;"><a href="#" style="color: white; text-decoration: none;">Our Services</a></li>
+            <li style="margin-bottom: 12px;"><a href="#" style="color: white; text-decoration: none;">Case Studies</a></li>
+            <li style="margin-bottom: 12px;"><a href="#" style="color: white; text-decoration: none;">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 20px;">Resources</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; opacity: 0.7;">
+            <li style="margin-bottom: 12px;"><a href="#" style="color: white; text-decoration: none;">UX Maturity Guide</a></li>
+            <li style="margin-bottom: 12px;"><a href="#" style="color: white; text-decoration: none;">Blog</a></li>
+            <li style="margin-bottom: 12px;"><a href="#" style="color: white; text-decoration: none;">Privacy Policy</a></li>
+            <li style="margin-bottom: 12px;"><a href="#" style="color: white; text-decoration: none;">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 13px; opacity: 0.6;">
+        © 2026 2F. All rights reserved. • Powered by AI • Made with care in Czech Republic
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

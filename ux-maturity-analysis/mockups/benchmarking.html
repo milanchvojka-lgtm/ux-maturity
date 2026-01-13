@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Industry Benchmarking - UX Maturity Platform</title>
+  <script>
+    // Authentication check
+    if (sessionStorage.getItem('ux_mockup_auth') !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="#" class="logo">
+        <div class="logo-icon">U</div>
+        <span>UX Maturity Platform</span>
+      </a>
+      <div class="user-menu">
+        <button class="notification-btn">
+          <span>🔔</span>
+        </button>
+        <button class="user-btn">
+          <div class="user-avatar">JS</div>
+          <span>Jana Svobodová</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs">
+    <div class="nav-tabs-content">
+      <a href="#" class="nav-tab">📊 Dashboard</a>
+      <a href="#" class="nav-tab">📄 My Reports</a>
+      <a href="#" class="nav-tab active">📈 Benchmarking</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1 class="page-title">Industry Benchmarking</h1>
+      <p class="page-subtitle">Compare your UX maturity with similar companies</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="card mb-6">
+      <div style="display: flex; gap: 16px; align-items: end;">
+        <div class="form-group" style="flex: 1; margin: 0;">
+          <label class="form-label">Industry</label>
+          <select class="form-select">
+            <option>Technology & Software</option>
+            <option>E-commerce & Retail</option>
+            <option>Financial Services</option>
+            <option>Healthcare</option>
+            <option>Manufacturing</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex: 1; margin: 0;">
+          <label class="form-label">Company Size</label>
+          <select class="form-select">
+            <option>50-200 employees</option>
+            <option>1-50 employees</option>
+            <option>200-500 employees</option>
+            <option>500+ employees</option>
+          </select>
+        </div>
+        <button class="btn btn-primary">Apply Filters</button>
+      </div>
+    </div>
+
+    <!-- Your Position -->
+    <div class="card mb-6" style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(59, 130, 246, 0.02));">
+      <div class="card-header">
+        <h2 class="card-title">Your Position</h2>
+        <p class="card-subtitle">Technology & Software • 50-200 employees • 18 companies</p>
+      </div>
+
+      <div class="grid grid-3" style="margin-bottom: 24px;">
+        <div style="text-align: center; padding: 20px; background: white; border-radius: 12px;">
+          <div style="font-size: 13px; color: var(--text-light); margin-bottom: 8px;">Your Score</div>
+          <div style="font-size: 36px; font-weight: 700; color: var(--primary); margin-bottom: 4px;">3.8</div>
+          <div style="font-size: 12px; color: var(--text-light);">TechCorp s.r.o.</div>
+        </div>
+        <div style="text-align: center; padding: 20px; background: white; border-radius: 12px;">
+          <div style="font-size: 13px; color: var(--text-light); margin-bottom: 8px;">Industry Average</div>
+          <div style="font-size: 36px; font-weight: 700; color: var(--text); margin-bottom: 4px;">3.2</div>
+          <div style="font-size: 12px; color: var(--success);">↑ 0.6 above average</div>
+        </div>
+        <div style="text-align: center; padding: 20px; background: white; border-radius: 12px;">
+          <div style="font-size: 13px; color: var(--text-light); margin-bottom: 8px;">Your Rank</div>
+          <div style="font-size: 36px; font-weight: 700; color: var(--success); margin-bottom: 4px;">4th</div>
+          <div style="font-size: 12px; color: var(--text-light);">Top 22% of companies</div>
+        </div>
+      </div>
+
+      <div class="alert alert-success" style="margin-bottom: 0;">
+        <span>🎉</span>
+        <div>
+          <strong>Great performance!</strong><br>
+          <span style="font-size: 13px;">Your organization is performing above the industry average for companies of similar size in the Technology & Software sector.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overall Score Distribution -->
+    <div class="card mb-6">
+      <div class="card-header">
+        <h2 class="card-title">Overall Score Distribution</h2>
+        <p class="card-subtitle">Where you stand compared to peers</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div>
+          <div class="flex-between mb-4">
+            <span style="font-size: 14px; font-weight: 500;">Level 5-6: Optimized (4.5+)</span>
+            <span style="font-size: 14px; font-weight: 600; color: var(--text-light);">2 companies (11%)</span>
+          </div>
+          <div style="height: 32px; background: var(--background); border-radius: 8px; position: relative; overflow: hidden;">
+            <div style="height: 100%; background: rgba(16, 185, 129, 0.3); width: 11%;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex-between mb-4">
+            <span style="font-size: 14px; font-weight: 500;">Level 4: Managed (3.5-4.4)</span>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="badge badge-blue">You are here</span>
+              <span style="font-size: 14px; font-weight: 600; color: var(--text-light);">8 companies (44%)</span>
+            </div>
+          </div>
+          <div style="height: 32px; background: var(--background); border-radius: 8px; position: relative; overflow: hidden;">
+            <div style="height: 100%; background: rgba(37, 99, 235, 0.3); width: 44%; display: flex; align-items: center; padding: 0 12px;">
+              <div style="width: 4px; height: 28px; background: var(--primary); border-radius: 2px; margin-left: 60%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex-between mb-4">
+            <span style="font-size: 14px; font-weight: 500;">Level 3: Defined (2.5-3.4)</span>
+            <span style="font-size: 14px; font-weight: 600; color: var(--text-light);">5 companies (28%)</span>
+          </div>
+          <div style="height: 32px; background: var(--background); border-radius: 8px; position: relative; overflow: hidden;">
+            <div style="height: 100%; background: rgba(245, 158, 11, 0.3); width: 28%;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex-between mb-4">
+            <span style="font-size: 14px; font-weight: 500;">Level 1-2: Limited (1.0-2.4)</span>
+            <span style="font-size: 14px; font-weight: 600; color: var(--text-light);">3 companies (17%)</span>
+          </div>
+          <div style="height: 32px; background: var(--background); border-radius: 8px; position: relative; overflow: hidden;">
+            <div style="height: 100%; background: rgba(239, 68, 68, 0.3); width: 17%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Factor Comparison -->
+    <div class="card mb-6">
+      <div class="card-header">
+        <h2 class="card-title">Factor-by-Factor Comparison</h2>
+        <p class="card-subtitle">How you compare across different UX maturity factors</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 32px;">
+        <!-- Strategy -->
+        <div>
+          <div class="flex-between mb-4">
+            <div>
+              <h3 style="font-size: 16px; font-weight: 600;">Strategy</h3>
+              <p style="font-size: 12px; color: var(--text-light); margin: 4px 0 0 0;">UX alignment with business goals</p>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 13px; color: var(--text-light);">You: <strong style="color: var(--primary); font-size: 18px;">4.2</strong></div>
+              <div style="font-size: 13px; color: var(--text-light);">Avg: <strong style="color: var(--text);">3.4</strong></div>
+            </div>
+          </div>
+          <div style="height: 12px; background: var(--background); border-radius: 6px; position: relative;">
+            <div style="height: 100%; background: rgba(37, 99, 235, 0.2); width: 57%; border-radius: 6px;"></div>
+            <div style="position: absolute; top: 0; left: 70%; width: 4px; height: 12px; background: var(--primary); border-radius: 2px;"></div>
+          </div>
+          <div class="flex-between" style="margin-top: 8px;">
+            <span style="font-size: 11px; color: var(--text-light);">1.0</span>
+            <span style="font-size: 11px; color: var(--text-light);">6.0</span>
+          </div>
+        </div>
+
+        <!-- Culture -->
+        <div>
+          <div class="flex-between mb-4">
+            <div>
+              <h3 style="font-size: 16px; font-weight: 600;">Culture</h3>
+              <p style="font-size: 12px; color: var(--text-light); margin: 4px 0 0 0;">User-centered mindset across teams</p>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 13px; color: var(--text-light);">You: <strong style="color: var(--success); font-size: 18px;">3.9</strong></div>
+              <div style="font-size: 13px; color: var(--text-light);">Avg: <strong style="color: var(--text);">3.1</strong></div>
+            </div>
+          </div>
+          <div style="height: 12px; background: var(--background); border-radius: 6px; position: relative;">
+            <div style="height: 100%; background: rgba(16, 185, 129, 0.2); width: 52%; border-radius: 6px;"></div>
+            <div style="position: absolute; top: 0; left: 65%; width: 4px; height: 12px; background: var(--success); border-radius: 2px;"></div>
+          </div>
+          <div class="flex-between" style="margin-top: 8px;">
+            <span style="font-size: 11px; color: var(--text-light);">1.0</span>
+            <span style="font-size: 11px; color: var(--text-light);">6.0</span>
+          </div>
+        </div>
+
+        <!-- Process -->
+        <div>
+          <div class="flex-between mb-4">
+            <div>
+              <h3 style="font-size: 16px; font-weight: 600;">Process</h3>
+              <p style="font-size: 12px; color: var(--text-light); margin: 4px 0 0 0;">Standardized UX workflows</p>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 13px; color: var(--text-light);">You: <strong style="color: var(--warning); font-size: 18px;">3.1</strong></div>
+              <div style="font-size: 13px; color: var(--text-light);">Avg: <strong style="color: var(--text);">3.0</strong></div>
+            </div>
+          </div>
+          <div style="height: 12px; background: var(--background); border-radius: 6px; position: relative;">
+            <div style="height: 100%; background: rgba(245, 158, 11, 0.2); width: 50%; border-radius: 6px;"></div>
+            <div style="position: absolute; top: 0; left: 52%; width: 4px; height: 12px; background: var(--warning); border-radius: 2px;"></div>
+          </div>
+          <div class="flex-between" style="margin-top: 8px;">
+            <span style="font-size: 11px; color: var(--text-light);">1.0</span>
+            <span style="font-size: 11px; color: var(--text-light);">6.0</span>
+          </div>
+        </div>
+
+        <!-- Outcomes -->
+        <div>
+          <div class="flex-between mb-4">
+            <div>
+              <h3 style="font-size: 16px; font-weight: 600;">Outcomes</h3>
+              <p style="font-size: 12px; color: var(--text-light); margin: 4px 0 0 0;">Measurable UX impact</p>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 13px; color: var(--text-light);">You: <strong style="color: var(--primary); font-size: 18px;">4.0</strong></div>
+              <div style="font-size: 13px; color: var(--text-light);">Avg: <strong style="color: var(--text);">3.3</strong></div>
+            </div>
+          </div>
+          <div style="height: 12px; background: var(--background); border-radius: 6px; position: relative;">
+            <div style="height: 100%; background: rgba(37, 99, 235, 0.2); width: 55%; border-radius: 6px;"></div>
+            <div style="position: absolute; top: 0; left: 67%; width: 4px; height: 12px; background: var(--primary); border-radius: 2px;"></div>
+          </div>
+          <div class="flex-between" style="margin-top: 8px;">
+            <span style="font-size: 11px; color: var(--text-light);">1.0</span>
+            <span style="font-size: 11px; color: var(--text-light);">6.0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Insights -->
+    <div class="grid grid-2 mb-6">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Your Strengths</h2>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="padding: 16px; background: rgba(16, 185, 129, 0.05); border-radius: 8px; border-left: 4px solid var(--success);">
+            <div style="font-weight: 600; margin-bottom: 8px; color: var(--success);">🎯 Strategy Leadership</div>
+            <p style="font-size: 13px; color: var(--text-light); margin: 0;">
+              You're <strong>0.8 points above average</strong> in Strategy, placing you in the top 20% of companies in your segment.
+            </p>
+          </div>
+
+          <div style="padding: 16px; background: rgba(16, 185, 129, 0.05); border-radius: 8px; border-left: 4px solid var(--success);">
+            <div style="font-weight: 600; margin-bottom: 8px; color: var(--success);">📊 Outcomes Measurement</div>
+            <p style="font-size: 13px; color: var(--text-light); margin: 0;">
+              You're <strong>0.7 points above average</strong> in Outcomes, demonstrating strong ROI tracking capabilities.
+            </p>
+          </div>
+
+          <div style="padding: 16px; background: rgba(16, 185, 129, 0.05); border-radius: 8px; border-left: 4px solid var(--success);">
+            <div style="font-weight: 600; margin-bottom: 8px; color: var(--success);">🤝 Cultural Strength</div>
+            <p style="font-size: 13px; color: var(--text-light); margin: 0;">
+              Your Culture score is <strong>0.8 points above average</strong>, indicating strong user-centered values.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Growth Opportunities</h2>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="padding: 16px; background: rgba(37, 99, 235, 0.05); border-radius: 8px; border-left: 4px solid var(--primary);">
+            <div style="font-weight: 600; margin-bottom: 8px; color: var(--primary);">⚙️ Process Standardization</div>
+            <p style="font-size: 13px; color: var(--text-light); margin: 0;">
+              While close to average, improving Process standardization could quickly elevate your overall maturity.
+            </p>
+          </div>
+
+          <div style="padding: 16px; background: rgba(37, 99, 235, 0.05); border-radius: 8px; border-left: 4px solid var(--primary);">
+            <div style="font-weight: 600; margin-bottom: 8px; color: var(--primary);">📈 Level 5 Target</div>
+            <p style="font-size: 13px; color: var(--text-light); margin: 0;">
+              You're <strong>0.7 points away</strong> from Level 5 (Optimized). Focus on Process improvements to reach it.
+            </p>
+          </div>
+
+          <div style="padding: 16px; background: rgba(37, 99, 235, 0.05); border-radius: 8px; border-left: 4px solid var(--primary);">
+            <div style="font-weight: 600; margin-bottom: 8px; color: var(--primary);">🏆 Top Tier Potential</div>
+            <p style="font-size: 13px; color: var(--text-light); margin: 0;">
+              Only 2 companies are ahead of you. With focused improvements, you could join the top 10%.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Anonymous Company Ranking -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Anonymous Company Ranking</h2>
+        <p class="card-subtitle">All companies in your segment (Technology & Software, 50-200 employees)</p>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Company</th>
+            <th>Industry</th>
+            <th>Size</th>
+            <th>Overall Score</th>
+            <th>Strategy</th>
+            <th>Culture</th>
+            <th>Process</th>
+            <th>Outcomes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Company A</td>
+            <td>Technology & Software</td>
+            <td>100-150</td>
+            <td><strong style="color: var(--success); font-size: 16px;">4.8</strong></td>
+            <td>4.9</td>
+            <td>4.8</td>
+            <td>4.7</td>
+            <td>4.8</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Company B</td>
+            <td>Technology & Software</td>
+            <td>150-200</td>
+            <td><strong style="color: var(--success); font-size: 16px;">4.5</strong></td>
+            <td>4.4</td>
+            <td>4.6</td>
+            <td>4.3</td>
+            <td>4.7</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Company C</td>
+            <td>Technology & Software</td>
+            <td>75-100</td>
+            <td><strong style="color: var(--primary); font-size: 16px;">4.1</strong></td>
+            <td>4.0</td>
+            <td>4.2</td>
+            <td>4.0</td>
+            <td>4.2</td>
+          </tr>
+          <tr style="background: rgba(37, 99, 235, 0.08);">
+            <td><strong>4</strong></td>
+            <td><strong>TechCorp s.r.o. (You)</strong></td>
+            <td>Technology & Software</td>
+            <td>100-150</td>
+            <td><strong style="color: var(--primary); font-size: 16px;">3.8</strong></td>
+            <td>4.2</td>
+            <td>3.9</td>
+            <td>3.1</td>
+            <td>4.0</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Company D</td>
+            <td>Technology & Software</td>
+            <td>50-75</td>
+            <td><strong style="color: var(--primary); font-size: 16px;">3.7</strong></td>
+            <td>3.8</td>
+            <td>3.7</td>
+            <td>3.5</td>
+            <td>3.8</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Company E</td>
+            <td>Technology & Software</td>
+            <td>100-150</td>
+            <td><strong style="color: var(--primary); font-size: 16px;">3.6</strong></td>
+            <td>3.7</td>
+            <td>3.6</td>
+            <td>3.4</td>
+            <td>3.7</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top: 16px; padding: 16px; background: var(--background); border-radius: 8px; font-size: 12px; color: var(--text-light);">
+        📊 Showing top 6 of 18 companies • Last updated: January 13, 2026
+      </div>
+    </div>
+
+    <!-- Download Button -->
+    <div class="flex-between mt-4">
+      <button class="btn btn-secondary">← Back to Dashboard</button>
+      <button class="btn btn-primary">📥 Download Benchmarking Report</button>
+    </div>
+  </main>
+</body>
+</html>

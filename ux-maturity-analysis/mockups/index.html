@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UX Maturity Platform - Mockup Gallery</title>
+  <script>
+    // Authentication check
+    if (sessionStorage.getItem('ux_mockup_auth') !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .mockup-card {
+      padding: 24px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: block;
+      background: var(--surface);
+    }
+    .mockup-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+    .mockup-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .mockup-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .mockup-description {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+    .category-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+  </style>
+</head>
+<body style="background: var(--background);">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="#" class="logo">
+        <div class="logo-icon">U</div>
+        <span>UX Maturity Platform</span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span class="badge badge-blue">Mockup Gallery</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1 class="page-title">UX Maturity Platform Mockups</h1>
+      <p class="page-subtitle">Interactive HTML mockups demonstrating the platform's look and feel</p>
+    </div>
+
+    <!-- Info Card -->
+    <div class="card mb-6">
+      <div class="card-header">
+        <h2 class="card-title">About These Mockups</h2>
+      </div>
+      <div style="font-size: 14px; line-height: 1.7; color: var(--text);">
+        <p style="margin-bottom: 16px;">
+          These mockups showcase the visual design and user experience of the UX Maturity Platform. They demonstrate:
+        </p>
+        <ul style="padding-left: 24px; margin-bottom: 16px;">
+          <li style="margin-bottom: 8px;">Complete design system with consistent colors, typography, and components</li>
+          <li style="margin-bottom: 8px;">Admin interface for 2F team members to manage assessments and reviews</li>
+          <li style="margin-bottom: 8px;">User portal for clients to view reports and benchmarking data</li>
+          <li style="margin-bottom: 8px;">AI-powered report generation and quality assurance workflow</li>
+          <li style="margin-bottom: 8px;">Professional, modern interface optimized for web browsers</li>
+        </ul>
+        <p style="margin: 0;">
+          All mockups are built with production-ready HTML and CSS, using realistic data from a sample company (TechCorp s.r.o.).
+        </p>
+      </div>
+    </div>
+
+    <!-- Marketing Section -->
+    <div style="margin-bottom: 48px;">
+      <h2 class="category-title">🚀 Marketing & Public Pages</h2>
+      <div class="grid grid-3">
+        <a href="landing-page.html" class="mockup-card">
+          <span class="mockup-icon">🎯</span>
+          <h3 class="mockup-title">Landing Page (V1)</h3>
+          <p class="mockup-description">
+            Conversion-focused marketing page with gradient hero, stats section, pricing plans, and multiple CTAs.
+          </p>
+        </a>
+
+        <a href="landing-page-v2.html" class="mockup-card" style="border: 2px solid var(--primary);">
+          <span class="mockup-icon">⭐</span>
+          <h3 class="mockup-title">Landing Page V2 (Best of Both)</h3>
+          <p class="mockup-description">
+            Hybrid version combining clean aesthetic with conversion optimization. Features larger screenshots, simplified messaging, and department-focused storytelling.
+          </p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Admin Interface Section -->
+    <div style="margin-bottom: 48px;">
+      <h2 class="category-title">🔐 Admin Interface (2F Team)</h2>
+      <div class="grid grid-3">
+        <a href="admin-dashboard.html" class="mockup-card">
+          <span class="mockup-icon">📊</span>
+          <h3 class="mockup-title">Admin Dashboard</h3>
+          <p class="mockup-description">
+            Main landing page with stats overview, recent activity feed, AI quality metrics, and pending reviews.
+          </p>
+        </a>
+
+        <a href="ai-review.html" class="mockup-card">
+          <span class="mockup-icon">🤖</span>
+          <h3 class="mockup-title">AI Report Review</h3>
+          <p class="mockup-description">
+            Interface for reviewing AI-generated reports with quality metrics, self-critique, and approval workflow.
+          </p>
+        </a>
+
+        <a href="sales-opportunities.html" class="mockup-card">
+          <span class="mockup-icon">💼</span>
+          <h3 class="mockup-title">Sales Opportunities</h3>
+          <p class="mockup-description">
+            Auto-scored leads dashboard showing companies with significant UX gaps and consulting opportunities.
+          </p>
+        </a>
+      </div>
+    </div>
+
+    <!-- User Interface Section -->
+    <div style="margin-bottom: 48px;">
+      <h2 class="category-title">👥 User Portal (Clients)</h2>
+      <div class="grid grid-3">
+        <a href="user-dashboard.html" class="mockup-card">
+          <span class="mockup-icon">🏠</span>
+          <h3 class="mockup-title">User Dashboard</h3>
+          <p class="mockup-description">
+            Client landing page showing overall maturity score, factor breakdown, and key recommendations.
+          </p>
+        </a>
+
+        <a href="report-viewer.html" class="mockup-card">
+          <span class="mockup-icon">📄</span>
+          <h3 class="mockup-title">Full Report Viewer</h3>
+          <p class="mockup-description">
+            Detailed assessment report with executive summary, factor analysis, and department scores.
+          </p>
+        </a>
+
+        <a href="benchmarking.html" class="mockup-card">
+          <span class="mockup-icon">📈</span>
+          <h3 class="mockup-title">Industry Benchmarking</h3>
+          <p class="mockup-description">
+            Comparative analysis showing company position vs. industry peers with anonymous ranking.
+          </p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Design System -->
+    <div>
+      <h2 class="category-title">🎨 Design System</h2>
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Color Palette</h3>
+        </div>
+        <div class="grid grid-4 mb-6">
+          <div style="text-align: center;">
+            <div style="width: 100%; height: 80px; background: #2563EB; border-radius: 8px; margin-bottom: 12px;"></div>
+            <div style="font-size: 12px; font-weight: 600; margin-bottom: 4px;">Primary</div>
+            <div style="font-size: 11px; color: var(--text-light);">#2563EB</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 100%; height: 80px; background: #10B981; border-radius: 8px; margin-bottom: 12px;"></div>
+            <div style="font-size: 12px; font-weight: 600; margin-bottom: 4px;">Success</div>
+            <div style="font-size: 11px; color: var(--text-light);">#10B981</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 100%; height: 80px; background: #F59E0B; border-radius: 8px; margin-bottom: 12px;"></div>
+            <div style="font-size: 12px; font-weight: 600; margin-bottom: 4px;">Warning</div>
+            <div style="font-size: 11px; color: var(--text-light);">#F59E0B</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 100%; height: 80px; background: #EF4444; border-radius: 8px; margin-bottom: 12px;"></div>
+            <div style="font-size: 12px; font-weight: 600; margin-bottom: 4px;">Error</div>
+            <div style="font-size: 11px; color: var(--text-light);">#EF4444</div>
+          </div>
+        </div>
+
+        <div class="card-header">
+          <h3 class="card-title">Component Examples</h3>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <!-- Buttons -->
+          <div>
+            <div style="font-size: 13px; font-weight: 600; margin-bottom: 12px;">Buttons</div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <button class="btn btn-primary">Primary Button</button>
+              <button class="btn btn-secondary">Secondary Button</button>
+              <button class="btn btn-success">Success Button</button>
+              <button class="btn btn-primary btn-sm">Small Button</button>
+            </div>
+          </div>
+
+          <!-- Badges -->
+          <div>
+            <div style="font-size: 13px; font-weight: 600; margin-bottom: 12px;">Badges</div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <span class="badge badge-success">Success</span>
+              <span class="badge badge-warning">Warning</span>
+              <span class="badge badge-error">Error</span>
+              <span class="badge badge-blue">Info</span>
+            </div>
+          </div>
+
+          <!-- Alerts -->
+          <div>
+            <div style="font-size: 13px; font-weight: 600; margin-bottom: 12px;">Alerts</div>
+            <div class="alert alert-success">
+              <span>✅</span>
+              <span>Success alert with important information for users.</span>
+            </div>
+            <div class="alert alert-warning">
+              <span>⚠️</span>
+              <span>Warning alert that requires user attention.</span>
+            </div>
+            <div class="alert alert-info" style="margin-bottom: 0;">
+              <span>ℹ️</span>
+              <span>Informational alert providing helpful context.</span>
+            </div>
+          </div>
+
+          <!-- Typography -->
+          <div>
+            <div style="font-size: 13px; font-weight: 600; margin-bottom: 12px;">Typography</div>
+            <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 8px;">Page Title (28px, Bold)</h1>
+            <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Section Title (18px, Semibold)</h2>
+            <p style="font-size: 14px; margin-bottom: 8px;">Body text in 14px with Inter font family for excellent readability.</p>
+            <p style="font-size: 12px; color: var(--text-light); margin: 0;">Small text in 12px, often used for captions and metadata.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-4 mt-4">
+      <div class="stat-card">
+        <div class="stat-icon blue">📄</div>
+        <div class="stat-label">Total Mockups</div>
+        <div class="stat-value">8</div>
+        <div class="stat-change">2 landing + 3 admin + 3 user</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green">🎨</div>
+        <div class="stat-label">Components</div>
+        <div class="stat-value">25+</div>
+        <div class="stat-change">Reusable UI components</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon orange">📱</div>
+        <div class="stat-label">Responsive</div>
+        <div class="stat-value">100%</div>
+        <div class="stat-change">Mobile-friendly design</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon purple">✨</div>
+        <div class="stat-label">Production Ready</div>
+        <div class="stat-value">Yes</div>
+        <div class="stat-change">Clean, semantic HTML/CSS</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="background: var(--surface); border-top: 1px solid var(--border); margin-top: 64px;">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 32px 24px; text-align: center;">
+      <p style="font-size: 14px; color: var(--text-light); margin-bottom: 8px;">
+        UX Maturity Platform Mockups
+      </p>
+      <p style="font-size: 12px; color: var(--text-light);">
+        Created for 2F • January 2026 • All mockups use realistic sample data
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

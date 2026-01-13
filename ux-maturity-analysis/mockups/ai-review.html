@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Report Review - UX Maturity Platform</title>
+  <script>
+    // Authentication check
+    if (sessionStorage.getItem('ux_mockup_auth') !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="#" class="logo">
+        <div class="logo-icon">U</div>
+        <span>UX Maturity Platform</span>
+      </a>
+      <div class="user-menu">
+        <button class="notification-btn">
+          <span>🔔</span>
+          <span class="notification-badge"></span>
+        </button>
+        <button class="user-btn">
+          <div class="user-avatar">EM</div>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs">
+    <div class="nav-tabs-content">
+      <a href="#" class="nav-tab">📊 Dashboard</a>
+      <a href="#" class="nav-tab">🏢 Companies</a>
+      <a href="#" class="nav-tab">📋 Assessments</a>
+      <a href="#" class="nav-tab active">🤖 AI Review</a>
+      <a href="#" class="nav-tab">💼 Sales Opportunities</a>
+      <a href="#" class="nav-tab">👥 Users</a>
+      <a href="#" class="nav-tab">⚙️ Settings</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="flex-between">
+        <div>
+          <h1 class="page-title">Review AI-Generated Report</h1>
+          <p class="page-subtitle">TechCorp s.r.o. - Assessment from January 12, 2026</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-secondary">🔄 Regenerate Report</button>
+          <button class="btn btn-success">✅ Approve & Publish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Quality Status -->
+    <div class="alert alert-success">
+      <span>🤖</span>
+      <div>
+        <strong>AI Quality Check Passed</strong><br>
+        <span style="font-size: 13px;">Report generated successfully with 95% confidence score. Self-critique completed with no major issues detected.</span>
+      </div>
+    </div>
+
+    <!-- Main Review Layout -->
+    <div class="grid grid-2" style="grid-template-columns: 2fr 1fr;">
+      <!-- Report Preview -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Generated Report Content</h2>
+          <button class="btn btn-secondary btn-sm">✏️ Edit</button>
+        </div>
+
+        <!-- Overall Score Section -->
+        <div style="margin-bottom: 32px;">
+          <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--text);">Overall Maturity Score</h3>
+          <div class="score-display">
+            <div class="score-value">3.8</div>
+            <div class="score-label">Overall Maturity</div>
+            <div class="score-sublabel">Level 4: Managed</div>
+          </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <div style="margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--border);">
+          <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--text);">Executive Summary</h3>
+          <div style="font-size: 14px; line-height: 1.7; color: var(--text); background: var(--background); padding: 20px; border-radius: 8px;">
+            <p style="margin-bottom: 16px;">
+              TechCorp demonstrates a <strong>solid foundation in UX maturity</strong>, scoring 3.8 overall, placing the organization at Level 4 (Managed). This indicates that UX is well-integrated into your development processes with consistent practices across teams.
+            </p>
+            <p style="margin-bottom: 16px;">
+              Your organization excels in <strong>Strategy (4.2)</strong> and <strong>Outcomes (4.0)</strong>, showing strong alignment between business goals and user experience objectives. However, there's notable opportunity for improvement in <strong>Process (3.1)</strong>, where standardization and documentation could be enhanced.
+            </p>
+            <p style="margin-bottom: 0;">
+              The assessment reveals that while your design teams have the right mindset and tools, process consistency and cross-department collaboration could be strengthened to reach Level 5 maturity.
+            </p>
+          </div>
+        </div>
+
+        <!-- Factor Analysis -->
+        <div style="margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--border);">
+          <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--text);">Factor Analysis</h3>
+
+          <!-- Strategy -->
+          <div style="margin-bottom: 24px;">
+            <div class="flex-between" style="margin-bottom: 12px;">
+              <h4 style="font-size: 15px; font-weight: 600;">Strategy (4.2)</h4>
+              <span class="badge badge-success">Strength</span>
+            </div>
+            <div style="font-size: 14px; line-height: 1.6; color: var(--text); background: var(--background); padding: 16px; border-radius: 8px;">
+              TechCorp demonstrates strong strategic alignment with clear UX vision and executive support. The organization has well-defined UX goals that tie directly to business objectives, and leadership actively champions user-centered design initiatives.
+            </div>
+          </div>
+
+          <!-- Culture -->
+          <div style="margin-bottom: 24px;">
+            <div class="flex-between" style="margin-bottom: 12px;">
+              <h4 style="font-size: 15px; font-weight: 600;">Culture (3.9)</h4>
+              <span class="badge badge-success">Above Average</span>
+            </div>
+            <div style="font-size: 14px; line-height: 1.6; color: var(--text); background: var(--background); padding: 16px; border-radius: 8px;">
+              A user-centered mindset is embedded across most teams, with regular user research activities and good cross-functional collaboration. There's room to strengthen UX education and awareness in non-design departments.
+            </div>
+          </div>
+
+          <!-- Process -->
+          <div style="margin-bottom: 24px;">
+            <div class="flex-between" style="margin-bottom: 12px;">
+              <h4 style="font-size: 15px; font-weight: 600;">Process (3.1)</h4>
+              <span class="badge badge-warning">Opportunity</span>
+            </div>
+            <div style="font-size: 14px; line-height: 1.6; color: var(--text); background: var(--background); padding: 16px; border-radius: 8px;">
+              While UX processes exist, they lack consistent documentation and standardization across teams. Establishing formal workflows, templates, and a centralized design system would significantly improve efficiency and consistency.
+            </div>
+          </div>
+
+          <!-- Outcomes -->
+          <div style="margin-bottom: 24px;">
+            <div class="flex-between" style="margin-bottom: 12px;">
+              <h4 style="font-size: 15px; font-weight: 600;">Outcomes (4.0)</h4>
+              <span class="badge badge-success">Strength</span>
+            </div>
+            <div style="font-size: 14px; line-height: 1.6; color: var(--text); background: var(--background); padding: 16px; border-radius: 8px;">
+              TechCorp effectively measures UX impact through various metrics and can demonstrate clear business value from design improvements. Continued investment in quantitative tracking will further strengthen this capability.
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div style="margin-bottom: 32px;">
+          <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--text);">Key Recommendations</h3>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="padding: 16px; background: rgba(37, 99, 235, 0.05); border-radius: 8px; border-left: 4px solid var(--primary);">
+              <div style="font-weight: 600; margin-bottom: 8px;">🎯 Standardize UX Processes</div>
+              <p style="font-size: 13px; color: var(--text-light); margin: 0;">
+                Develop documented workflows and templates to ensure consistent UX practices across all departments and projects.
+              </p>
+            </div>
+
+            <div style="padding: 16px; background: rgba(16, 185, 129, 0.05); border-radius: 8px; border-left: 4px solid var(--success);">
+              <div style="font-weight: 600; margin-bottom: 8px;">🤝 Enhance Cross-Team Collaboration</div>
+              <p style="font-size: 13px; color: var(--text-light); margin: 0;">
+                Establish regular design reviews involving product, engineering, and business stakeholders to break down silos.
+              </p>
+            </div>
+
+            <div style="padding: 16px; background: rgba(245, 158, 11, 0.05); border-radius: 8px; border-left: 4px solid var(--warning);">
+              <div style="font-weight: 600; margin-bottom: 8px;">📚 Build Design System</div>
+              <p style="font-size: 13px; color: var(--text-light); margin: 0;">
+                Create a centralized design system to maintain consistency and accelerate development across products.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Panel -->
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <!-- AI Quality Metrics -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">AI Quality Metrics</h2>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div>
+              <div class="flex-between mb-4">
+                <span style="font-size: 13px; color: var(--text-light);">Confidence Score</span>
+                <span style="font-size: 14px; font-weight: 600; color: var(--success);">95%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" style="width: 95%; background: var(--success);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex-between mb-4">
+                <span style="font-size: 13px; color: var(--text-light);">Completeness</span>
+                <span style="font-size: 14px; font-weight: 600; color: var(--success);">100%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" style="width: 100%; background: var(--success);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex-between mb-4">
+                <span style="font-size: 13px; color: var(--text-light);">Consistency Check</span>
+                <span style="font-size: 14px; font-weight: 600; color: var(--success);">Passed</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" style="width: 100%; background: var(--success);"></div>
+              </div>
+            </div>
+
+            <div style="padding: 12px; background: rgba(16, 185, 129, 0.1); border-radius: 6px; font-size: 13px; color: var(--success);">
+              ✅ All quality checks passed
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Self-Critique -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">AI Self-Critique</h2>
+          </div>
+          <div style="font-size: 13px; line-height: 1.6; color: var(--text);">
+            <p style="margin-bottom: 12px;"><strong>Strengths identified:</strong></p>
+            <ul style="margin-bottom: 16px; padding-left: 20px;">
+              <li>Clear narrative structure</li>
+              <li>Data-backed interpretations</li>
+              <li>Actionable recommendations</li>
+              <li>Appropriate tone and language</li>
+            </ul>
+
+            <p style="margin-bottom: 12px;"><strong>Potential improvements:</strong></p>
+            <ul style="margin-bottom: 0; padding-left: 20px;">
+              <li>Could add more specific examples</li>
+              <li>Consider industry-specific context</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Validation Results -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Validation Results</h2>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
+            <div class="flex-between">
+              <span>Score calculations</span>
+              <span style="color: var(--success); font-weight: 600;">✓ Valid</span>
+            </div>
+            <div class="flex-between">
+              <span>Factor alignment</span>
+              <span style="color: var(--success); font-weight: 600;">✓ Valid</span>
+            </div>
+            <div class="flex-between">
+              <span>Recommendations mapped</span>
+              <span style="color: var(--success); font-weight: 600;">✓ Valid</span>
+            </div>
+            <div class="flex-between">
+              <span>Department data complete</span>
+              <span style="color: var(--success); font-weight: 600;">✓ Valid</span>
+            </div>
+            <div class="flex-between">
+              <span>Benchmark data ready</span>
+              <span style="color: var(--success); font-weight: 600;">✓ Valid</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reference Reports Used -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Reference Reports</h2>
+          </div>
+          <div style="font-size: 13px; color: var(--text-light);">
+            <p style="margin-bottom: 12px;">AI used these reports as examples:</p>
+            <ul style="padding-left: 20px; margin: 0;">
+              <li>DesignHub a.s. (Score: 4.1)</li>
+              <li>StartupX s.r.o. (Score: 3.6)</li>
+              <li>RetailPro a.s. (Score: 3.9)</li>
+              <li>InnovateLab a.s. (Score: 2.8)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <button class="btn btn-success" style="width: 100%;">
+            ✅ Approve & Publish
+          </button>
+          <button class="btn btn-secondary" style="width: 100%;">
+            ✏️ Edit Before Publishing
+          </button>
+          <button class="btn btn-secondary" style="width: 100%;">
+            🔄 Regenerate Report
+          </button>
+          <button class="btn btn-secondary" style="width: 100%;">
+            ❌ Reject & Discard
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

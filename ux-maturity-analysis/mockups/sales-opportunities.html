@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Opportunities - UX Maturity Platform</title>
+  <script>
+    // Authentication check
+    if (sessionStorage.getItem('ux_mockup_auth') !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .opportunity-score {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .opportunity-score.high {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--error);
+    }
+    .opportunity-score.medium {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--warning);
+    }
+    .opportunity-score.low {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+    }
+    .gap-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .gap-indicator.critical {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--error);
+    }
+    .gap-indicator.significant {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--warning);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="#" class="logo">
+        <div class="logo-icon">U</div>
+        <span>UX Maturity Platform</span>
+      </a>
+      <div class="user-menu">
+        <button class="notification-btn">
+          <span>🔔</span>
+          <span class="notification-badge"></span>
+        </button>
+        <button class="user-btn">
+          <div class="user-avatar">EM</div>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs">
+    <div class="nav-tabs-content">
+      <a href="#" class="nav-tab">📊 Dashboard</a>
+      <a href="#" class="nav-tab">🏢 Companies</a>
+      <a href="#" class="nav-tab">📋 Assessments</a>
+      <a href="#" class="nav-tab">🤖 AI Review</a>
+      <a href="#" class="nav-tab active">💼 Sales Opportunities</a>
+      <a href="#" class="nav-tab">👥 Users</a>
+      <a href="#" class="nav-tab">⚙️ Settings</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="flex-between">
+        <div>
+          <h1 class="page-title">Sales Opportunities</h1>
+          <p class="page-subtitle">Companies with UX gaps representing consulting opportunities</p>
+        </div>
+        <button class="btn btn-primary">📥 Export Leads</button>
+      </div>
+    </div>
+
+    <!-- Summary Stats -->
+    <div class="grid grid-4 mb-6">
+      <div class="stat-card">
+        <div class="stat-icon" style="background: rgba(239, 68, 68, 0.1);">🔥</div>
+        <div class="stat-label">High Priority</div>
+        <div class="stat-value" style="color: var(--error);">8</div>
+        <div class="stat-change">Score 80-100</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon orange">⚡</div>
+        <div class="stat-label">Medium Priority</div>
+        <div class="stat-value" style="color: var(--warning);">15</div>
+        <div class="stat-change">Score 50-79</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green">💚</div>
+        <div class="stat-label">Low Priority</div>
+        <div class="stat-value" style="color: var(--success);">19</div>
+        <div class="stat-change">Score < 50</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon purple">💰</div>
+        <div class="stat-label">Estimated Value</div>
+        <div class="stat-value">€340K</div>
+        <div class="stat-change">Potential revenue</div>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="card mb-6">
+      <div style="display: flex; gap: 16px; align-items: end;">
+        <div class="form-group" style="flex: 1; margin: 0;">
+          <label class="form-label">Priority Level</label>
+          <select class="form-select">
+            <option>All Priorities</option>
+            <option>High Priority (80-100)</option>
+            <option>Medium Priority (50-79)</option>
+            <option>Low Priority (0-49)</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex: 1; margin: 0;">
+          <label class="form-label">Gap Type</label>
+          <select class="form-select">
+            <option>All Gap Types</option>
+            <option>Process Gaps</option>
+            <option>Strategy Gaps</option>
+            <option>Culture Gaps</option>
+            <option>Outcomes Gaps</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex: 1; margin: 0;">
+          <label class="form-label">Industry</label>
+          <select class="form-select">
+            <option>All Industries</option>
+            <option>Technology & Software</option>
+            <option>E-commerce & Retail</option>
+            <option>Financial Services</option>
+            <option>Healthcare</option>
+          </select>
+        </div>
+        <button class="btn btn-primary">Apply Filters</button>
+      </div>
+    </div>
+
+    <!-- High Priority Opportunities -->
+    <div class="card mb-6">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">🔥 High Priority Opportunities</h2>
+          <p class="card-subtitle">Companies with significant UX gaps and high consulting potential</p>
+        </div>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Score</th>
+            <th>Company</th>
+            <th>Industry</th>
+            <th>Overall Maturity</th>
+            <th>Key Gaps</th>
+            <th>Est. Value</th>
+            <th>Last Contact</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="opportunity-score high">92</div>
+            </td>
+            <td>
+              <div><strong>StartupX s.r.o.</strong></div>
+              <div style="font-size: 12px; color: var(--text-light); margin-top: 4px;">50-100 employees</div>
+            </td>
+            <td>Technology & Software</td>
+            <td>
+              <div style="font-size: 18px; font-weight: 700; color: var(--warning);">2.4</div>
+              <div style="font-size: 11px; color: var(--text-light);">Level 2</div>
+            </td>
+            <td>
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <span class="gap-indicator critical">Process: 1.8</span>
+                <span class="gap-indicator critical">Strategy: 2.2</span>
+                <span class="gap-indicator significant">Culture: 2.9</span>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight: 600; color: var(--text);">€45,000</div>
+              <div style="font-size: 11px; color: var(--text-light);">6-month engagement</div>
+            </td>
+            <td>
+              <div>2 weeks ago</div>
+              <div style="font-size: 11px; color: var(--text-light);">Email sent</div>
+            </td>
+            <td>
+              <button class="btn btn-primary btn-sm">📞 Contact</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="opportunity-score high">88</div>
+            </td>
+            <td>
+              <div><strong>RetailPro a.s.</strong></div>
+              <div style="font-size: 12px; color: var(--text-light); margin-top: 4px;">100-200 employees</div>
+            </td>
+            <td>E-commerce & Retail</td>
+            <td>
+              <div style="font-size: 18px; font-weight: 700; color: var(--warning);">2.6</div>
+              <div style="font-size: 11px; color: var(--text-light);">Level 2</div>
+            </td>
+            <td>
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <span class="gap-indicator critical">Process: 2.0</span>
+                <span class="gap-indicator significant">Outcomes: 2.8</span>
+                <span class="gap-indicator significant">Culture: 2.7</span>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight: 600; color: var(--text);">€52,000</div>
+              <div style="font-size: 11px; color: var(--text-light);">8-month engagement</div>
+            </td>
+            <td>
+              <div>Never</div>
+              <div style="font-size: 11px; color: var(--text-light);">New opportunity</div>
+            </td>
+            <td>
+              <button class="btn btn-primary btn-sm">📞 Contact</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="opportunity-score high">85</div>
+            </td>
+            <td>
+              <div><strong>FinanceFirst s.r.o.</strong></div>
+              <div style="font-size: 12px; color: var(--text-light); margin-top: 4px;">100-200 employees</div>
+            </td>
+            <td>Financial Services</td>
+            <td>
+              <div style="font-size: 18px; font-weight: 700; color: var(--warning);">2.8</div>
+              <div style="font-size: 11px; color: var(--text-light);">Level 2</div>
+            </td>
+            <td>
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <span class="gap-indicator critical">Process: 1.9</span>
+                <span class="gap-indicator significant">Strategy: 3.0</span>
+                <span class="gap-indicator significant">Outcomes: 2.9</span>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight: 600; color: var(--text);">€58,000</div>
+              <div style="font-size: 11px; color: var(--text-light);">9-month engagement</div>
+            </td>
+            <td>
+              <div>1 month ago</div>
+              <div style="font-size: 11px; color: var(--text-light);">Follow-up needed</div>
+            </td>
+            <td>
+              <button class="btn btn-primary btn-sm">📞 Contact</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="opportunity-score high">82</div>
+            </td>
+            <td>
+              <div><strong>HealthTech s.r.o.</strong></div>
+              <div style="font-size: 12px; color: var(--text-light); margin-top: 4px;">50-100 employees</div>
+            </td>
+            <td>Healthcare</td>
+            <td>
+              <div style="font-size: 18px; font-weight: 700; color: var(--warning);">2.9</div>
+              <div style="font-size: 11px; color: var(--text-light);">Level 2</div>
+            </td>
+            <td>
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <span class="gap-indicator critical">Culture: 2.1</span>
+                <span class="gap-indicator significant">Process: 3.0</span>
+                <span class="gap-indicator significant">Strategy: 3.2</span>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight: 600; color: var(--text);">€42,000</div>
+              <div style="font-size: 11px; color: var(--text-light);">6-month engagement</div>
+            </td>
+            <td>
+              <div>3 days ago</div>
+              <div style="font-size: 11px; color: var(--text-light);">Meeting scheduled</div>
+            </td>
+            <td>
+              <button class="btn btn-success btn-sm">✅ Scheduled</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Medium Priority Opportunities -->
+    <div class="card mb-6">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">⚡ Medium Priority Opportunities</h2>
+          <p class="card-subtitle">Companies with moderate UX gaps worth pursuing</p>
+        </div>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Score</th>
+            <th>Company</th>
+            <th>Industry</th>
+            <th>Overall Maturity</th>
+            <th>Key Gaps</th>
+            <th>Est. Value</th>
+            <th>Last Contact</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="opportunity-score medium">72</div>
+            </td>
+            <td>
+              <div><strong>MarketingPro s.r.o.</strong></div>
+              <div style="font-size: 12px; color: var(--text-light); margin-top: 4px;">50-100 employees</div>
+            </td>
+            <td>Technology & Software</td>
+            <td>
+              <div style="font-size: 18px; font-weight: 700; color: var(--primary);">3.2</div>
+              <div style="font-size: 11px; color: var(--text-light);">Level 3</div>
+            </td>
+            <td>
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <span class="gap-indicator significant">Process: 2.5</span>
+                <span class="gap-indicator significant">Outcomes: 3.0</span>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight: 600; color: var(--text);">€35,000</div>
+              <div style="font-size: 11px; color: var(--text-light);">4-month engagement</div>
+            </td>
+            <td>
+              <div>1 week ago</div>
+              <div style="font-size: 11px; color: var(--text-light);">Proposal sent</div>
+            </td>
+            <td>
+              <button class="btn btn-secondary btn-sm">📧 Follow Up</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="opportunity-score medium">68</div>
+            </td>
+            <td>
+              <div><strong>TravelApp a.s.</strong></div>
+              <div style="font-size: 12px; color: var(--text-light); margin-top: 4px;">100-200 employees</div>
+            </td>
+            <td>E-commerce & Retail</td>
+            <td>
+              <div style="font-size: 18px; font-weight: 700; color: var(--primary);">3.4</div>
+              <div style="font-size: 11px; color: var(--text-light);">Level 3</div>
+            </td>
+            <td>
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <span class="gap-indicator significant">Process: 2.8</span>
+                <span class="gap-indicator significant">Culture: 3.2</span>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight: 600; color: var(--text);">€38,000</div>
+              <div style="font-size: 11px; color: var(--text-light);">5-month engagement</div>
+            </td>
+            <td>
+              <div>Never</div>
+              <div style="font-size: 11px; color: var(--text-light);">New opportunity</div>
+            </td>
+            <td>
+              <button class="btn btn-primary btn-sm">📞 Contact</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <div class="opportunity-score medium">65</div>
+            </td>
+            <td>
+              <div><strong>LogisticsHub s.r.o.</strong></div>
+              <div style="font-size: 12px; color: var(--text-light); margin-top: 4px;">200+ employees</div>
+            </td>
+            <td>Manufacturing</td>
+            <td>
+              <div style="font-size: 18px; font-weight: 700; color: var(--primary);">3.5</div>
+              <div style="font-size: 11px; color: var(--text-light);">Level 3</div>
+            </td>
+            <td>
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <span class="gap-indicator significant">Process: 3.0</span>
+                <span class="gap-indicator significant">Strategy: 3.3</span>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight: 600; color: var(--text);">€48,000</div>
+              <div style="font-size: 11px; color: var(--text-light);">6-month engagement</div>
+            </td>
+            <td>
+              <div>2 months ago</div>
+              <div style="font-size: 11px; color: var(--text-light);">No response</div>
+            </td>
+            <td>
+              <button class="btn btn-secondary btn-sm">📧 Follow Up</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="text-align: center; padding: 16px; border-top: 1px solid var(--border); margin-top: 16px;">
+        <button class="btn btn-secondary">View All 15 Medium Priority Opportunities</button>
+      </div>
+    </div>
+
+    <!-- Opportunity Insights -->
+    <div class="grid grid-2">
+      <!-- Gap Analysis -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Most Common Gaps</h2>
+          <p class="card-subtitle">Across all opportunities</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div>
+            <div class="flex-between mb-4">
+              <span style="font-weight: 600;">Process Gaps</span>
+              <span style="font-size: 14px; font-weight: 600;">28 companies</span>
+            </div>
+            <div class="progress" style="height: 12px;">
+              <div class="progress-bar" style="width: 67%; background: var(--error);"></div>
+            </div>
+            <p style="font-size: 12px; color: var(--text-light); margin-top: 8px;">
+              Most common issue: Lack of standardized UX workflows and documentation
+            </p>
+          </div>
+
+          <div>
+            <div class="flex-between mb-4">
+              <span style="font-weight: 600;">Strategy Gaps</span>
+              <span style="font-size: 14px; font-weight: 600;">22 companies</span>
+            </div>
+            <div class="progress" style="height: 12px;">
+              <div class="progress-bar" style="width: 52%; background: var(--warning);"></div>
+            </div>
+            <p style="font-size: 12px; color: var(--text-light); margin-top: 8px;">
+              Most common issue: Unclear UX vision and limited executive buy-in
+            </p>
+          </div>
+
+          <div>
+            <div class="flex-between mb-4">
+              <span style="font-weight: 600;">Culture Gaps</span>
+              <span style="font-size: 14px; font-weight: 600;">19 companies</span>
+            </div>
+            <div class="progress" style="height: 12px;">
+              <div class="progress-bar" style="width: 45%; background: var(--warning);"></div>
+            </div>
+            <p style="font-size: 12px; color: var(--text-light); margin-top: 8px;">
+              Most common issue: User-centered mindset not embedded organization-wide
+            </p>
+          </div>
+
+          <div>
+            <div class="flex-between mb-4">
+              <span style="font-weight: 600;">Outcomes Gaps</span>
+              <span style="font-size: 14px; font-weight: 600;">15 companies</span>
+            </div>
+            <div class="progress" style="height: 12px;">
+              <div class="progress-bar" style="width: 36%; background: var(--primary);"></div>
+            </div>
+            <p style="font-size: 12px; color: var(--text-light); margin-top: 8px;">
+              Most common issue: Limited UX metrics tracking and impact measurement
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revenue Potential -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Revenue Potential by Priority</h2>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 24px; margin-bottom: 24px;">
+          <div style="padding: 20px; background: rgba(239, 68, 68, 0.05); border-radius: 12px; border: 2px solid rgba(239, 68, 68, 0.2);">
+            <div style="font-size: 13px; color: var(--text-light); margin-bottom: 8px;">High Priority (8 companies)</div>
+            <div style="font-size: 36px; font-weight: 700; color: var(--error); margin-bottom: 4px;">€197K</div>
+            <div style="font-size: 12px; color: var(--text-light);">Avg. €24,625 per company</div>
+          </div>
+
+          <div style="padding: 20px; background: rgba(245, 158, 11, 0.05); border-radius: 12px; border: 2px solid rgba(245, 158, 11, 0.2);">
+            <div style="font-size: 13px; color: var(--text-light); margin-bottom: 8px;">Medium Priority (15 companies)</div>
+            <div style="font-size: 36px; font-weight: 700; color: var(--warning); margin-bottom: 4px;">€143K</div>
+            <div style="font-size: 12px; color: var(--text-light);">Avg. €9,533 per company</div>
+          </div>
+
+          <div style="padding: 20px; background: rgba(16, 185, 129, 0.05); border-radius: 12px; border: 2px solid rgba(16, 185, 129, 0.2);">
+            <div style="font-size: 13px; color: var(--text-light); margin-bottom: 8px;">Low Priority (19 companies)</div>
+            <div style="font-size: 36px; font-weight: 700; color: var(--success); margin-bottom: 4px;">€0K</div>
+            <div style="font-size: 12px; color: var(--text-light);">Monitor for future opportunities</div>
+          </div>
+        </div>
+
+        <div class="alert alert-info" style="margin-bottom: 0;">
+          <span>💡</span>
+          <div style="font-size: 13px;">
+            <strong>Insight:</strong> Focus on the 8 high-priority companies. Converting just 3 of them would generate €75K+ in revenue.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Industry Distribution -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <h2 class="card-title">Opportunities by Industry</h2>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Industry</th>
+            <th>High Priority</th>
+            <th>Medium Priority</th>
+            <th>Low Priority</th>
+            <th>Total Value</th>
+            <th>Avg. Gap Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Technology & Software</strong></td>
+            <td><span class="badge badge-error">3</span></td>
+            <td><span class="badge badge-warning">6</span></td>
+            <td><span class="badge badge-success">8</span></td>
+            <td><strong>€142,000</strong></td>
+            <td>72</td>
+          </tr>
+          <tr>
+            <td><strong>E-commerce & Retail</strong></td>
+            <td><span class="badge badge-error">2</span></td>
+            <td><span class="badge badge-warning">4</span></td>
+            <td><span class="badge badge-success">5</span></td>
+            <td><strong>€98,000</strong></td>
+            <td>68</td>
+          </tr>
+          <tr>
+            <td><strong>Financial Services</strong></td>
+            <td><span class="badge badge-error">2</span></td>
+            <td><span class="badge badge-warning">3</span></td>
+            <td><span class="badge badge-success">4</span></td>
+            <td><strong>€85,000</strong></td>
+            <td>75</td>
+          </tr>
+          <tr>
+            <td><strong>Healthcare</strong></td>
+            <td><span class="badge badge-error">1</span></td>
+            <td><span class="badge badge-warning">2</span></td>
+            <td><span class="badge badge-success">2</span></td>
+            <td><strong>€52,000</strong></td>
+            <td>65</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
